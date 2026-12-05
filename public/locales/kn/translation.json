@@ -208,5 +208,24 @@
       "fAdmin": "Admin",
       "fEditor": "Umwanditsi"
     }
+  },
+  "topicsPage": {
+    "categories": "Ibyiciro",
+    "searchLabel": "Shakisha ibyigisho",
+    "searchPlaceholder": "Shakisha ukoresheje umutwe w'ikigisho",
+    "resultsCount_one": "Ikigisho {{count}}",
+    "resultsCount_other": "Ibyigisho {{count}}",
+    "inCategory": "muri {{category}}",
+    "forSearch": "bihuye na “{{search}}”",
+    "clearFilters": "Kuraho ibyo wahisemo",
+    "clearSearch": "Siba ibyo washakishije",
+    "noTopicsTitle": "Nta kigisho cyabonetse",
+    "noTopicsHint": "Gerageza irindi jambo cyangwa urebe ibyiciro byose.",
+    "noTopicsEmpty": "Nta byigisho biraboneka hano.",
+    "browseAll": "Reba ibyigisho byose",
+    "errorTitle": "Ntibyashobotse kubona ibyigisho",
+    "errorHint": "Reba murandasi yawe wongere ugerageze.",
+    "retry": "Ongera ugerageze",
+    "searchCrumb": "Gushakisha: “{{search}}”"
   }
 }

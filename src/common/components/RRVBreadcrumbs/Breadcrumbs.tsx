@@ -1,13 +1,14 @@
 import React from 'react';
 
 import {
+  Box,
   Breadcrumbs,
   Button,
   Chip,
   Typography,
   type SvgIconProps,
 } from '@mui/material';
-import { emphasize, styled } from '@mui/material/styles';
+import { alpha, emphasize, styled } from '@mui/material/styles';
 import { Link } from 'react-router-dom';
 
 export interface Crumb {
@@ -20,33 +21,65 @@ export interface Crumb {
 
 interface RRVBreadcrumbsProps {
   crumbs: Crumb[];
+  /** Light text and chips for navy backgrounds. */
+  dark?: boolean;
+  /** Collapse the middle crumbs into "…" past this many items. */
+  maxItems?: number;
 }
 
-const StyledBreadcrumb = styled(Chip)(({ theme }) => {
-  const backgroundColor =
-    theme.palette.mode === 'light'
+const StyledBreadcrumb = styled(Chip, {
+  shouldForwardProp: (prop) => prop !== 'dark',
+})<{ dark?: boolean }>(({ theme, dark }) => {
+  const backgroundColor = dark
+    ? alpha(theme.palette.common.white, 0.1)
+    : theme.palette.mode === 'light'
       ? theme.palette.grey[100]
       : theme.palette.grey[800];
   return {
     backgroundColor,
     height: theme.spacing(3),
-    color: theme.palette.text.primary,
+    maxWidth: '100%',
+    color: dark ? theme.palette.common.white : theme.palette.text.primary,
     fontWeight: theme.typography.fontWeightMedium,
-    '&:hover, &:focus': {
-      backgroundColor: emphasize(backgroundColor, 0.06),
+    cursor: 'pointer',
+    '& .MuiChip-icon': { color: 'inherit' },
+    '&:hover, &:focus-visible': {
+      backgroundColor: dark
+        ? alpha(theme.palette.common.white, 0.18)
+        : emphasize(backgroundColor, 0.06),
     },
     '&:active': {
       boxShadow: theme.shadows[1],
-      backgroundColor: emphasize(backgroundColor, 0.12),
+      backgroundColor: dark
+        ? alpha(theme.palette.common.white, 0.24)
+        : emphasize(backgroundColor, 0.12),
     },
   };
-}) as typeof Chip; // keep Chip's polymorphic `component` typing
+}) as typeof Chip & React.ComponentType<{ dark?: boolean }>;
 
 export const RRVBreadcrumbs: React.FC<RRVBreadcrumbsProps> = ({
   crumbs = [],
+  dark = false,
+  maxItems = 8,
 }) => (
-  <div style={{ width: '100%', marginTop: '1rem' }}>
-    <Breadcrumbs separator="›" aria-label="breadcrumb">
+  <Box sx={{ width: '100%', mt: dark ? 0 : 2, minWidth: 0 }}>
+    <Breadcrumbs
+      separator="›"
+      aria-label="breadcrumb"
+      maxItems={maxItems}
+      itemsBeforeCollapse={1}
+      itemsAfterCollapse={1}
+      sx={{
+        color: dark ? 'rgba(255, 255, 255, 0.6)' : undefined,
+        '& .MuiBreadcrumbs-ol': { flexWrap: 'nowrap' },
+        '& .MuiBreadcrumbs-li': { minWidth: 0 },
+        '& .MuiBreadcrumbs-li:not(:last-of-type)': { flexShrink: 0 },
+        // The collapsed "…" button.
+        '& .MuiButtonBase-root:not(.MuiChip-root):not(.MuiButton-root)': dark
+          ? { color: 'common.white', bgcolor: 'rgba(255, 255, 255, 0.1)' }
+          : {},
+      }}
+    >
       {crumbs.map((crumb, index) => {
         const {
           name,
@@ -59,15 +92,19 @@ export const RRVBreadcrumbs: React.FC<RRVBreadcrumbsProps> = ({
         return isLast ? (
           <Typography
             key={name}
-            color="textPrimary"
+            color={dark ? 'common.white' : 'textPrimary'}
             component={LastComponent}
             onClick={crumb.onClick}
+            aria-current="page"
+            noWrap
+            sx={{ display: 'block', fontWeight: dark ? 500 : undefined }}
           >
             {name}
           </Typography>
         ) : (
           <StyledBreadcrumb
             key={name}
+            dark={dark}
             label={name}
             component={Link}
             to={route ?? ''}
@@ -75,10 +112,9 @@ export const RRVBreadcrumbs: React.FC<RRVBreadcrumbsProps> = ({
             deleteIcon={
               SecondaryIcon ? <SecondaryIcon fontSize="small" /> : undefined
             }
-            sx={{ cursor: 'pointer' }}
           />
         );
       })}
     </Breadcrumbs>
-  </div>
+  </Box>
 );

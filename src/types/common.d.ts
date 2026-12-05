@@ -36,6 +36,8 @@ declare namespace APP {
     name: string;
     slug: string;
     categories?: ICategory[];
+    /** Published topics in the category (categoryType=with-topics only). */
+    topicsCount?: number;
   }
   interface IHomeTopic {
     isEnabled: boolean;

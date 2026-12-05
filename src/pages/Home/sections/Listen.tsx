@@ -13,9 +13,12 @@ import { useTranslation } from 'react-i18next';
 
 import { RadioEmbed, useRadioSiteUrl } from '../../../common/components/Radio';
 import { RRVAudioPlayer } from '../../../common/components/RRVAudioPlayer/RRVAudioPlayer';
+import {
+  Section,
+  onDark,
+  SECTION_IDS,
+} from '../../../common/components/sections';
 import { actions, initials, type QueryHook } from '../../../redux/actions';
-import { Section } from '../shared/Section';
-import { onDark, SECTION_IDS } from '../shared/styles';
 
 interface ListenProps {
   audioCount?: number;
@@ -88,7 +91,10 @@ export const Listen = ({ audioCount = 2 }: ListenProps) => {
                       mt: -0.5,
                       mr: -0.5,
                       color: onDark.text,
-                      '&:hover': { color: 'common.white', bgcolor: onDark.surface },
+                      '&:hover': {
+                        color: 'common.white',
+                        bgcolor: onDark.surface,
+                      },
                     }}
                   >
                     <ArrowOutward fontSize="small" />

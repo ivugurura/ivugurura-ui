@@ -227,5 +227,26 @@
     "errorHint": "Check your connection and try again.",
     "retry": "Try again",
     "searchCrumb": "Search: “{{search}}”"
+  },
+  "topicPage": {
+    "minRead": "{{count}} min read",
+    "views_one": "{{count}} view",
+    "views_other": "{{count}} views",
+    "updated": "Updated {{date}}",
+    "shareTitle": "Share this topic",
+    "share": "Share",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "shareOn": "Share on {{network}}",
+    "moreIn": "More in {{category}}",
+    "seeAll": "See all",
+    "noComments": "No comments yet. Be the first to share your thoughts.",
+    "commentPending": "Thank you! Your comment will appear once it has been reviewed.",
+    "optional": "optional",
+    "required": "This field is required",
+    "invalidEmail": "Enter a valid email address",
+    "notFoundTitle": "This topic isn't available",
+    "notFoundHint": "It may have been moved or removed, or the link may be wrong.",
+    "tryAgain": "Try again"
   }
 }

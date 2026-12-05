@@ -7,6 +7,7 @@ import { Box, Button, Grid, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
+import { StateMessage } from '../../../common/components/StateMessage';
 import TopicItem from '../../TopicItem';
 
 import { CARD_GRID_SPACING, CARD_SIZE } from './layout';
@@ -24,42 +25,6 @@ interface TopicsResultsProps {
   onClearFilters: () => void;
   onRetry: () => void;
 }
-
-const StateMessage = ({
-  icon,
-  title,
-  hint,
-  action,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  hint: string;
-  action?: React.ReactNode;
-}) => (
-  <Stack
-    role="status"
-    spacing={1.5}
-    sx={{
-      alignItems: 'center',
-      textAlign: 'center',
-      py: { xs: 6, md: 10 },
-      px: 2,
-      border: 1,
-      borderStyle: 'dashed',
-      borderColor: 'divider',
-      borderRadius: 3,
-    }}
-  >
-    <Box sx={{ color: 'text.disabled', '& svg': { fontSize: 48 } }}>{icon}</Box>
-    <Typography variant="h6" component="h2" sx={{ fontWeight: 600 }}>
-      {title}
-    </Typography>
-    <Typography sx={{ color: 'text.secondary', maxWidth: 420 }}>
-      {hint}
-    </Typography>
-    {action && <Box sx={{ pt: 1 }}>{action}</Box>}
-  </Stack>
-);
 
 /** Results line, the card grid, and the loading, empty and error states. */
 export const TopicsResults = ({

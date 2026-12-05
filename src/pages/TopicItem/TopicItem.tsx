@@ -11,12 +11,13 @@ import {
   Typography,
 } from '@mui/material';
 import parse from 'html-react-parser';
-import moment from 'moment';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 import { RRVShare } from '../../common/components/RRVShare';
-import { MAIN_URL, toAssetPath, toLink } from '../../helpers/utils/constants';
+import { clamp, formatDate } from '../../common/components/sections';
+import { toAssetPath } from '../../helpers/utils/constants';
+import { topicLink, topicShareUrl } from '../../helpers/utils/topics';
 import { Comments } from '../TopicDetails/Comments';
 
 interface TopicItemProps {
@@ -28,14 +29,6 @@ interface TopicItemProps {
   showComments?: boolean;
 }
 
-const clamp = (lines: number) =>
-  ({
-    display: '-webkit-box',
-    WebkitLineClamp: lines,
-    WebkitBoxOrient: 'vertical',
-    overflow: 'hidden',
-  }) as const;
-
 export const TopicItem = ({
   className,
   topic,
@@ -44,7 +37,7 @@ export const TopicItem = ({
   showComments = false,
 }: TopicItemProps) => {
   const { t } = useTranslation();
-  const topicLink = toLink(`topics/${topic.slug}`);
+  const link = topicLink(topic.slug);
 
   const media = (
     <Box sx={{ overflow: 'hidden', bgcolor: 'grey.100' }}>
@@ -75,7 +68,7 @@ export const TopicItem = ({
           mb: 0.75,
         }}
       >
-        {moment(topic.updatedAt).format('DD MMM YYYY')}
+        {formatDate(topic.updatedAt)}
       </Typography>
       <Typography
         variant="h6"
@@ -132,7 +125,7 @@ export const TopicItem = ({
     >
       <CardActionArea
         component={Link}
-        to={topicLink}
+        to={link}
         sx={{
           flex: 1,
           display: 'flex',
@@ -159,7 +152,7 @@ export const TopicItem = ({
       >
         <MuiLink
           component={Link}
-          to={topicLink}
+          to={link}
           underline="hover"
           sx={{
             display: 'inline-flex',
@@ -174,7 +167,7 @@ export const TopicItem = ({
         </MuiLink>
         <RRVShare
           title={topic.title}
-          href={MAIN_URL + topicLink}
+          href={topicShareUrl(topic.slug)}
           displayText={false}
           color={({ palette }) => palette.text.secondary}
         />

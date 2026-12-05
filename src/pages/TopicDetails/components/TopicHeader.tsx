@@ -14,6 +14,7 @@ import {
   onDark,
   PageBand,
 } from '../../../common/components/sections';
+import { ShareBar } from '../../../common/components/share/ShareBar';
 import { toLink } from '../../../helpers/utils/constants';
 import {
   categoryLink,
@@ -22,7 +23,6 @@ import {
 } from '../../../helpers/utils/topics';
 import { PageRoutes } from '../../../RoutesConstants';
 
-import { ShareBar } from './ShareBar';
 
 /** How far the cover image rises into the band (theme spacing). */
 export const COVER_OVERLAP = { xs: 6, md: 10 } as const;

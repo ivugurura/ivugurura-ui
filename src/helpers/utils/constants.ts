@@ -95,6 +95,10 @@ export const socialMedias = [
   },
 ];
 
+/** The Android app. */
+export const PLAY_STORE_URL =
+  'https://play.google.com/store/apps/details?id=reformationvoice.org.reformationvoicemobileapp';
+
 export const IMAGE_PATH = `${import.meta.env.VITE_API_URL}/images`;
 export const AUDIO_PATH = `${import.meta.env.VITE_API_URL}/songs`;
 export const BOOK_COVERS_PATH = `${import.meta.env.VITE_API_URL}/covers`;

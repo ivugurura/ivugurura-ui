@@ -13,9 +13,7 @@ import {
   SectionHeading,
   onDark,
 } from '../../../common/components/sections';
-
-const PLAY_STORE_URL =
-  'https://play.google.com/store/apps/details?id=reformationvoice.org.reformationvoicemobileapp';
+import { PLAY_STORE_URL } from '../../../helpers/utils/constants';
 
 const FEATURES: { icon: ReactNode; labelKey: string }[] = [
   { icon: <RadioRounded />, labelKey: 'radio' },

@@ -12,12 +12,15 @@ import parse from 'html-react-parser';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
+import {
+  Section,
+  clamp,
+  formatDate,
+} from '../../../common/components/sections';
 import { toAssetPath, toLink } from '../../../helpers/utils/constants';
 import { actions, initials, type QueryHook } from '../../../redux/actions';
 import { PageRoutes } from '../../../RoutesConstants';
 import TopicItem from '../../TopicItem';
-import { Section } from '../shared/Section';
-import { clamp, formatDate } from '../shared/styles';
 
 interface FeaturedTopicsProps {
   truncate?: number;

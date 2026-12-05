@@ -208,5 +208,24 @@
       "fAdmin": "Administrateur",
       "fEditor": "Éditeur"
     }
+  },
+  "topicsPage": {
+    "categories": "Catégories",
+    "searchLabel": "Rechercher des sujets",
+    "searchPlaceholder": "Rechercher par titre",
+    "resultsCount_one": "{{count}} sujet",
+    "resultsCount_other": "{{count}} sujets",
+    "inCategory": "dans {{category}}",
+    "forSearch": "pour « {{search}} »",
+    "clearFilters": "Effacer les filtres",
+    "clearSearch": "Effacer la recherche",
+    "noTopicsTitle": "Aucun sujet trouvé",
+    "noTopicsHint": "Essayez un autre mot ou parcourez toutes les catégories.",
+    "noTopicsEmpty": "Il n'y a pas encore de sujets ici.",
+    "browseAll": "Voir tous les sujets",
+    "errorTitle": "Impossible de charger les sujets",
+    "errorHint": "Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer",
+    "searchCrumb": "Recherche : « {{search}} »"
   }
 }

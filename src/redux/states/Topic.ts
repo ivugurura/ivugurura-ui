@@ -35,7 +35,7 @@ export const TopicState: APP.IState = {
       suffix: 's',
       api: {
         verb: VERBS.get,
-        endpoint: `/topics?${getParams(['category', 'truncate'])}&canTruncate=yes`,
+        endpoint: `/topics?${getParams(['category', 'truncate', 'search'])}&canTruncate=yes`,
       },
     },
     getCs: {

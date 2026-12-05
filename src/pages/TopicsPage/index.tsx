@@ -1,271 +1,154 @@
-import React, { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
-import { Home as HomeIcon, RssFeed as RssFeedIcon } from '@mui/icons-material';
-import { Box, Divider, Grid, Typography } from '@mui/material';
-import type { TFunction } from 'i18next';
+import { Box, Container, Stack } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
-import {
-  TopicListItemSkeleton,
-  TopicsCardSkeleton,
-} from '../../common/components/loaders';
-import { PageHeader } from '../../common/components/PageHeader';
-import {
-  RRVBreadcrumbs,
-  type Crumb,
-} from '../../common/components/RRVBreadcrumbs/Breadcrumbs';
-import { RRVMenu } from '../../common/components/RRVMenu/RRVMenu';
-import { RRVPagination } from '../../common/components/RRVPagination';
 import { PageHelmet } from '../../common/components/wrappers';
-import { usePagination } from '../../common/hooks/usePagination';
-import { useQueryParams } from '../../common/hooks/useQueryParams';
-import { toLink } from '../../helpers/utils/constants';
 import { actions, initials, type QueryHook } from '../../redux/actions';
-import SearchBar from '../components/SearchBar2';
-import { styles } from '../TopicDetails/TopicDetails.style';
-import TopicItem from '../TopicItem';
 
-interface BreadcrumbMenu {
-  id?: string;
-  menuId?: string;
-  lebelledBy?: string;
-  anchorEl: Element | null;
-  [key: string]: unknown;
+import { CategoryChips, CategorySidebar } from './components/CategoryNav';
+import { SIDEBAR_WIDTH } from './components/layout';
+import { TopicsHeader } from './components/TopicsHeader';
+import { TopicsPagination } from './components/TopicsPagination';
+import { TopicsResults } from './components/TopicsResults';
+import { TOPICS_PAGE_SIZE, useTopicsFilters } from './hooks/useTopicsFilters';
+
+interface ListTopicsArgs {
+  truncate: number;
+  page: number;
+  pageSize: number;
+  category: string;
+  search: string;
 }
 
-type TopicNav = Crumb & { breadcumbMenu?: BreadcrumbMenu | null };
-
-/** "All topics" is a pseudo category whose id is null. */
-type CategoryOption = Pick<APP.ICategory, 'name'> & { id: string | null };
-
-const initialCrumbsProps: BreadcrumbMenu = {
-  id: 'btn-id',
-  lebelledBy: 'menu-id',
-  'aria-controls': undefined,
-  'aria-haspopup': 'true',
-  'aria-expanded': undefined,
-  onClick: undefined,
-  anchorEl: null,
-};
-const initialTopicHomeNavs = (t: TFunction): TopicNav[] => [
-  {
-    name: t('topics'),
-    route: toLink('topics'),
-    primaryIcon: HomeIcon,
-    breadcumbMenu: null,
-  },
-];
-
-interface CategoryItemProps {
-  category: CategoryOption;
-  selectedId: string | null;
-  onClick: (category: CategoryOption) => void;
-}
-
-const CategoryItem = ({ category, selectedId, onClick }: CategoryItemProps) => (
-  <Grid size={{ xs: 10, md: 10 }}>
-    <Box onClick={() => onClick(category)}>
-      <Typography
-        sx={category.id === selectedId ? styles.select : styles.unselect}
-      >
-        {category.name.toUpperCase()}
-      </Typography>
-    </Box>
-  </Grid>
-);
+const useListTopics = actions.useListTopicsQuery as QueryHook<
+  APP.ITopic[],
+  ListTopicsArgs
+>;
+const useListCategory = actions.useListCategoryQuery as QueryHook<
+  APP.ICategory[],
+  { categoryType: string }
+>;
 
 const TopicsPage = () => {
   const { t } = useTranslation();
-  const [topicsNavs, setTopicsNavs] = React.useState<TopicNav[]>(
-    initialTopicHomeNavs(t),
-  );
-  const { t: categorySlug } = useQueryParams();
-  const [selectedCategoryId, setSelectedCategoryId] = React.useState<
-    string | null
-  >(null);
   const {
-    pagination: { page, pageSize, tablePage },
-    handleChangePage,
-    handleChangeRowsPerPage,
-    resetRowsPerPage,
-  } = usePagination();
-  const useListTopics = actions.useListTopicsQuery as QueryHook<
-    APP.ITopic[],
+    filters,
+    categoryHref,
+    pageHref,
+    setSearch,
+    replacePage,
+    clearFilters,
+  } = useTopicsFilters();
+  const { page, search } = filters;
+
+  const categoriesQuery = useListCategory({ categoryType: 'with-topics' });
+  const categories = categoriesQuery.data?.data ?? [];
+  const categoriesLoading = !categoriesQuery.data && !categoriesQuery.isError;
+  // An unknown slug falls back to all topics.
+  const category = categories.find((c) => c.slug === filters.category);
+
+  // Wait for the category id, or we'd flash all topics first.
+  const waitingForCategory = Boolean(filters.category) && categoriesLoading;
+  const topicsQuery = useListTopics(
     {
-      truncate: number;
-      page: number;
-      pageSize: number;
-      category: string | null;
-    }
-  >;
-  const useListCategory = actions.useListCategoryQuery as QueryHook<
-    APP.ICategory[],
-    { categoryType: string }
-  >;
-  const { data, isFetching } = useListTopics({
-    truncate: 148,
-    page,
-    pageSize,
-    category: selectedCategoryId,
-  });
-  const { data: catData, isFetching: categoriesLoading } = useListCategory({
-    categoryType: 'with-topics',
-  });
-  const { data: topics, totalItems } = data || initials.dataArr<APP.ITopic>();
+      truncate: 148,
+      page,
+      pageSize: TOPICS_PAGE_SIZE,
+      category: category?.id ?? '',
+      // The URL builder inserts values as they are.
+      search: encodeURIComponent(search),
+    },
+    { skip: waitingForCategory },
+  );
+  // `currentData` is empty while new args load, so cached pages show at once.
+  const { data: topics, totalItems = 0 } =
+    topicsQuery.currentData ?? initials.dataArr<APP.ITopic>();
+  const topicsError = topicsQuery.isError && !topicsQuery.isFetching;
+  const topicsLoading =
+    !topicsError && (waitingForCategory || !topicsQuery.currentData);
+  const pageCount = Math.ceil(totalItems / TOPICS_PAGE_SIZE);
 
-  const { data: categories } = catData || initials.dataArr<APP.ICategory>();
-  const allTopics = t('allTopics');
-  const handleMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
-    setTopicsNavs((prev) => {
-      const copyPrev = [...prev];
-      const navIndex = prev.length - 1;
-      const nav = prev[navIndex];
-      copyPrev[navIndex] = {
-        ...nav,
-        breadcumbMenu: {
-          ...nav.breadcumbMenu,
-          'aria-controls': nav.breadcumbMenu?.menuId,
-          'aria-haspopup': 'true',
-          'aria-expanded': 'true',
-          anchorEl: event.currentTarget,
-        },
-      };
-      return copyPrev;
-    });
-  };
-  const handleMenuClose = () => {
-    setTopicsNavs((prev) => {
-      const copyPrev = [...prev];
-      const navIndex = prev.findIndex((nav) => nav.name === allTopics);
-      const nav = prev[navIndex];
-      copyPrev[navIndex] = {
-        ...nav,
-        breadcumbMenu: null,
-      };
-      return copyPrev;
-    });
-  };
+  // A page past the end (old link, fewer topics now): go to the last one.
   useEffect(() => {
-    if (topics.length > 0) {
-      const category = categories.find((cat) => cat.id === selectedCategoryId);
-      setTopicsNavs(
-        initialTopicHomeNavs(t).concat([
-          {
-            primaryIcon: RssFeedIcon,
-            name: category?.name || allTopics,
-            onClick: handleMenuOpen,
-            breadcumbMenu: initialCrumbsProps,
-          },
-        ]),
-      );
+    if (!topicsLoading && pageCount > 0 && page > pageCount) {
+      replacePage(pageCount);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [topics.length, selectedCategoryId]);
+  }, [topicsLoading, page, pageCount, replacePage]);
+
+  // After a filter or page change, bring the results top back into view
+  // if the reader had scrolled past it.
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const firstRender = useRef(true);
   useEffect(() => {
-    if (categories.length > 0 && categorySlug) {
-      const category = categories.find((cat) => cat.slug === categorySlug);
-      setSelectedCategoryId(category?.id || null);
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [categories.length, categorySlug]);
-  const handleCategoryClick = (category: CategoryOption) => {
-    setSelectedCategoryId(category?.id || null);
-    resetRowsPerPage();
+    const el = resultsRef.current;
+    if (!el) return;
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    if (el.getBoundingClientRect().top < margin) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [page, filters.category, search]);
+
+  const navProps = {
+    categories,
+    selected: category?.slug ?? '',
+    loading: categoriesLoading,
+    hrefFor: categoryHref,
   };
-  const breadcrumbMenu =
-    topicsNavs[(topicsNavs?.length ?? 0) - 1]?.breadcumbMenu;
+
   return (
-    <PageHelmet title={t('topics')}>
-      <Box>
-        <Grid size={{ md: 12 }}>
-          <RRVBreadcrumbs crumbs={topicsNavs} />
-          <RRVMenu
-            handleClose={handleMenuClose}
-            menuId={breadcrumbMenu?.id}
-            menus={[{ id: '', name: allTopics }]
-              .concat(categories)
-              .map((c) => ({
-                ...c,
-                onClick: () => handleCategoryClick(c),
-              }))}
-            anchorEl={breadcrumbMenu?.anchorEl}
-            open={Boolean(breadcrumbMenu?.anchorEl)}
-            lebelledBy={breadcrumbMenu?.lebelledBy}
-          />
-        </Grid>
-        <PageHeader description={t('teachings').toUpperCase()} />
-        <Grid container spacing={2}>
-          <Grid size={{ sm: 12, md: 3.6 }} mt={8}>
-            <Grid container>
-              {categoriesLoading ? (
-                <TopicListItemSkeleton totalItem={6} />
-              ) : (
-                <Box sx={{ display: 'flex', width: '100%' }}>
-                  <Divider
-                    orientation="vertical"
-                    sx={styles.dividers}
-                    flexItem
-                  />
-
-                  <Box sx={{ flexGrow: 1 }}>
-                    <CategoryItem
-                      category={{ id: null, name: allTopics }}
-                      selectedId={selectedCategoryId}
-                      onClick={handleCategoryClick}
-                    />
-                    {categories?.map((cat) => (
-                      <CategoryItem
-                        key={cat.id}
-                        category={cat}
-                        selectedId={selectedCategoryId}
-                        onClick={handleCategoryClick}
-                      />
-                    ))}
-                  </Box>
-                </Box>
-              )}
-            </Grid>
-          </Grid>
-
-          <Grid size={{ sm: 12, md: 8 }}>
-            <SearchBar />
-            <Grid container pt={2}>
-              <Grid size={{ md: 12 }}>
-                <Grid container>
-                  {isFetching ? (
-                    <TopicsCardSkeleton />
-                  ) : (
-                    <>
-                      {topics?.length > 0 && (
-                        <Grid container spacing={3}>
-                          {topics.map((topic) => (
-                            <Grid key={topic.slug} size={{ md: 5 }}>
-                              <TopicItem
-                                key={topic.slug}
-                                topic={topic}
-                                hasMore
-                              />
-                            </Grid>
-                          ))}
-                        </Grid>
-                      )}
-
-                      <RRVPagination
-                        handleChangePage={handleChangePage}
-                        handleChangeRowsPerPage={handleChangeRowsPerPage}
-                        dataCount={totalItems ?? 0}
-                        page={tablePage}
-                        pageSize={pageSize}
-                        labelRowsPerPage="N topics per page:"
-                      />
-                    </>
-                  )}
-                </Grid>
-              </Grid>
-            </Grid>
-          </Grid>
-        </Grid>
-      </Box>
+    <PageHelmet
+      title={category ? `${category.name} · ${t('topics')}` : t('topics')}
+    >
+      <TopicsHeader category={category} search={search} onSearch={setSearch} />
+      <CategoryChips {...navProps} />
+      <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 } }}>
+        {/* Flex gap skips the hidden sidebar, so phones get no left offset. */}
+        <Stack direction="row" spacing={4} useFlexGap>
+          <Box
+            sx={{
+              display: { xs: 'none', md: 'block' },
+              width: SIDEBAR_WIDTH,
+              flexShrink: 0,
+            }}
+          >
+            <CategorySidebar {...navProps} />
+          </Box>
+          <Box
+            ref={resultsRef}
+            sx={{
+              flex: 1,
+              minWidth: 0,
+              // Clear the sticky navbar (and the chip row below md).
+              scrollMarginTop: { xs: 136, sm: 144, md: 88 },
+            }}
+          >
+            <TopicsResults
+              topics={topics}
+              total={totalItems}
+              loading={topicsLoading}
+              error={topicsError}
+              categoryName={category?.name}
+              search={search}
+              skeletonCount={TOPICS_PAGE_SIZE}
+              allTopicsHref="?"
+              onClearFilters={clearFilters}
+              onRetry={topicsQuery.refetch}
+            />
+            {!topicsLoading && !topicsError && (
+              <TopicsPagination
+                page={page}
+                pageCount={pageCount}
+                hrefFor={pageHref}
+              />
+            )}
+          </Box>
+        </Stack>
+      </Container>
     </PageHelmet>
   );
 };

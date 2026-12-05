@@ -13,10 +13,15 @@ import {
 import { useTranslation } from 'react-i18next';
 
 import { useLang } from '../../../common/components/providers';
+import {
+  Section,
+  clamp,
+  formatDate,
+  onDark,
+  SECTION_IDS,
+} from '../../../common/components/sections';
 import { getYtbDefaultVideoId } from '../../../helpers/utils';
 import { actions, initials, type QueryHook } from '../../../redux/actions';
-import { Section } from '../shared/Section';
-import { clamp, formatDate, onDark, SECTION_IDS } from '../shared/styles';
 
 /** The parts of a YouTube Data API `search` item that we use. */
 interface YoutubeItem {

@@ -11,7 +11,7 @@ import {
   outlinedOnDarkSx,
   scrollToSection,
   SECTION_IDS,
-} from '../shared/styles';
+} from '../../../common/components/sections';
 
 /** Split "verse text - Book 24:14" into its text and reference. */
 const splitVerse = (verse: string) => {

@@ -3,11 +3,11 @@ import { Grid } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
 import { TopicsCardSkeleton } from '../../../common/components/loaders';
+import { Section } from '../../../common/components/sections';
 import { toLink } from '../../../helpers/utils/constants';
 import { actions, initials, type QueryHook } from '../../../redux/actions';
 import { PageRoutes } from '../../../RoutesConstants';
 import TopicItem from '../../TopicItem';
-import { Section } from '../shared/Section';
 
 const CARD_SIZE = { xs: 12, sm: 6, md: 4 } as const;
 

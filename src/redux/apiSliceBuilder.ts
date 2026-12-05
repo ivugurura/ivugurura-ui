@@ -33,7 +33,10 @@ export type QueryHook<TData = unknown, TArgs = void> = (
   options?: unknown,
 ) => {
   data?: ServerData<TData>;
+  /** Data for the current args only: undefined while new args load. */
+  currentData?: ServerData<TData>;
   error?: unknown;
+  isLoading: boolean;
   isFetching: boolean;
   isSuccess: boolean;
   isError: boolean;
@@ -105,7 +108,6 @@ const buildApiEndPoints = (build: EndpointBuilder, state: APP.IState) => {
 };
 
 const formatBaseQuery = () => {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
   const { timestamp, hash } = generateSignature();
   return fetchBaseQuery({
     // Fill in your own server starting URL here
@@ -114,7 +116,7 @@ const formatBaseQuery = () => {
       Authorization: lStorage.token,
       'Accept-Language': systemLanguage,
       'X-Timestamp': timestamp,
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+
       'X-Signature': hash,
     },
   });

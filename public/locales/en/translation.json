@@ -208,5 +208,24 @@
       "fAdmin": "Admin",
       "fEditor": "Editor"
     }
+  },
+  "topicsPage": {
+    "categories": "Categories",
+    "searchLabel": "Search topics",
+    "searchPlaceholder": "Search by topic title",
+    "resultsCount_one": "{{count}} topic",
+    "resultsCount_other": "{{count}} topics",
+    "inCategory": "in {{category}}",
+    "forSearch": "for “{{search}}”",
+    "clearFilters": "Clear filters",
+    "clearSearch": "Clear search",
+    "noTopicsTitle": "No topics found",
+    "noTopicsHint": "Try another word or browse all categories.",
+    "noTopicsEmpty": "There are no topics here yet.",
+    "browseAll": "Browse all topics",
+    "errorTitle": "We couldn't load the topics",
+    "errorHint": "Check your connection and try again.",
+    "retry": "Try again",
+    "searchCrumb": "Search: “{{search}}”"
   }
 }

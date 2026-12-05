@@ -208,5 +208,24 @@
       "fAdmin": "Admin",
       "fEditor": "Mwandishi"
     }
+  },
+  "topicsPage": {
+    "categories": "Kategoria",
+    "searchLabel": "Tafuta masomo",
+    "searchPlaceholder": "Tafuta kwa kichwa cha somo",
+    "resultsCount_one": "Somo {{count}}",
+    "resultsCount_other": "Masomo {{count}}",
+    "inCategory": "katika {{category}}",
+    "forSearch": "yanayolingana na “{{search}}”",
+    "clearFilters": "Ondoa vichujio",
+    "clearSearch": "Futa utafutaji",
+    "noTopicsTitle": "Hakuna masomo yaliyopatikana",
+    "noTopicsHint": "Jaribu neno lingine au angalia kategoria zote.",
+    "noTopicsEmpty": "Bado hakuna masomo hapa.",
+    "browseAll": "Angalia masomo yote",
+    "errorTitle": "Imeshindwa kupakia masomo",
+    "errorHint": "Angalia muunganisho wako kisha ujaribu tena.",
+    "retry": "Jaribu tena",
+    "searchCrumb": "Utafutaji: “{{search}}”"
   }
 }

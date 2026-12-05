@@ -8,8 +8,11 @@ import {
 import { alpha, Box, Grid, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
-import { Section, SectionHeading } from '../shared/Section';
-import { onDark } from '../shared/styles';
+import {
+  Section,
+  SectionHeading,
+  onDark,
+} from '../../../common/components/sections';
 
 const PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=reformationvoice.org.reformationvoicemobileapp';
@@ -97,7 +100,12 @@ const PhoneMockup = () => {
             }}
           />
           <Typography
-            sx={{ mt: 1.5, fontWeight: 700, fontSize: '1rem', color: 'inherit' }}
+            sx={{
+              mt: 1.5,
+              fontWeight: 700,
+              fontSize: '1rem',
+              color: 'inherit',
+            }}
           >
             {t('title')}
           </Typography>
@@ -167,7 +175,12 @@ export const AppDownload = () => {
               dark
             />
             <Typography
-              sx={{ mt: 1.5, color: onDark.text, lineHeight: 1.6, maxWidth: 520 }}
+              sx={{
+                mt: 1.5,
+                color: onDark.text,
+                lineHeight: 1.6,
+                maxWidth: 520,
+              }}
             >
               {t('appDownloadText')}
             </Typography>

@@ -8,34 +8,38 @@ import {
 import { Button, IconButton, Stack, Tooltip } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
-import { onDark } from '../../../common/components/sections';
 import { notifier } from '../../../helpers/utils/constants';
+import { onDark } from '../sections';
 
-interface ShareBarProps {
-  url: string;
-  title: string;
-  /** Light icons for the navy header. */
-  dark?: boolean;
-}
+export type ShareChannel = 'native' | 'whatsapp' | 'facebook' | 'x' | 'copy';
 
-const canNativeShare = () =>
+export const canNativeShare = () =>
   typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+
+/** Touch devices, where the system share sheet is the expected way to share. */
+export const prefersNativeShare = () =>
+  canNativeShare() &&
+  typeof window !== 'undefined' &&
+  window.matchMedia('(pointer: coarse)').matches;
 
 const networks = (url: string, title: string) => {
   const u = encodeURIComponent(url);
   const text = encodeURIComponent(title);
   return [
     {
+      channel: 'whatsapp' as const,
       name: 'WhatsApp',
       icon: <WhatsAppIcon />,
       href: `https://wa.me/?text=${text}%20${u}`,
     },
     {
+      channel: 'facebook' as const,
       name: 'Facebook',
       icon: <FacebookIcon />,
       href: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
     },
     {
+      channel: 'x' as const,
       name: 'X',
       icon: <XIcon fontSize="small" />,
       href: `https://twitter.com/intent/tweet?url=${u}&text=${text}`,
@@ -43,25 +47,39 @@ const networks = (url: string, title: string) => {
   ];
 };
 
-/**
- * WhatsApp, Facebook, X and copy link. On devices with a share sheet
- * (most phones) a "Share" button opens it first.
- */
-export const ShareBar = ({ url, title, dark = false }: ShareBarProps) => {
+/** Open the system share sheet. Cancelling it rejects: nothing to do. */
+export const nativeShare = (title: string, url: string) =>
+  navigator.share({ title, url }).catch(() => undefined);
+
+interface ShareBarProps {
+  url: string;
+  title: string;
+  /** Light icons for navy backgrounds. */
+  dark?: boolean;
+  /** Show a "Share" button for the system share sheet when available. */
+  native?: boolean;
+  /** Called with the channel the reader picked (e.g. to count shares). */
+  onShare?: (channel: ShareChannel) => void;
+}
+
+/** WhatsApp, Facebook, X and copy link, plus the system share sheet. */
+export const ShareBar = ({
+  url,
+  title,
+  dark = false,
+  native = true,
+  onShare,
+}: ShareBarProps) => {
   const { t } = useTranslation();
 
   const copy = async () => {
+    onShare?.('copy');
     try {
       await navigator.clipboard.writeText(url);
-      notifier.success(t('topicPage.linkCopied'));
+      notifier.success(t('shareBar.linkCopied'));
     } catch {
-      window.prompt(t('topicPage.copyLink'), url);
+      window.prompt(t('shareBar.copyLink'), url);
     }
-  };
-
-  const nativeShare = () => {
-    // Cancelling the sheet rejects; nothing to do.
-    navigator.share({ title, url }).catch(() => undefined);
   };
 
   const iconSx = dark
@@ -83,9 +101,12 @@ export const ShareBar = ({ url, title, dark = false }: ShareBarProps) => {
       spacing={1}
       sx={{ alignItems: 'center', flexWrap: 'wrap', rowGap: 1 }}
     >
-      {canNativeShare() && (
+      {native && canNativeShare() && (
         <Button
-          onClick={nativeShare}
+          onClick={() => {
+            onShare?.('native');
+            void nativeShare(title, url);
+          }}
           startIcon={<ShareIcon />}
           variant={dark ? 'outlined' : 'contained'}
           sx={[
@@ -97,27 +118,28 @@ export const ShareBar = ({ url, title, dark = false }: ShareBarProps) => {
             },
           ]}
         >
-          {t('topicPage.share')}
+          {t('shareBar.share')}
         </Button>
       )}
-      {networks(url, title).map(({ name, icon, href }) => (
+      {networks(url, title).map(({ channel, name, icon, href }) => (
         <Tooltip key={name} title={name}>
           <IconButton
             component="a"
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={t('topicPage.shareOn', { network: name })}
+            onClick={() => onShare?.(channel)}
+            aria-label={t('shareBar.shareOn', { network: name })}
             sx={{ width: 40, height: 40, ...iconSx }}
           >
             {icon}
           </IconButton>
         </Tooltip>
       ))}
-      <Tooltip title={t('topicPage.copyLink')}>
+      <Tooltip title={t('shareBar.copyLink')}>
         <IconButton
           onClick={() => void copy()}
-          aria-label={t('topicPage.copyLink')}
+          aria-label={t('shareBar.copyLink')}
           sx={{ width: 40, height: 40, ...iconSx }}
         >
           <LinkIcon />

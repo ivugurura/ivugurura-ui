@@ -234,10 +234,6 @@
     "views_other": "{{count}} views",
     "updated": "Updated {{date}}",
     "shareTitle": "Share this topic",
-    "share": "Share",
-    "copyLink": "Copy link",
-    "linkCopied": "Link copied",
-    "shareOn": "Share on {{network}}",
     "moreIn": "More in {{category}}",
     "seeAll": "See all",
     "noComments": "No comments yet. Be the first to share your thoughts.",
@@ -248,5 +244,36 @@
     "notFoundTitle": "This topic isn't available",
     "notFoundHint": "It may have been moved or removed, or the link may be wrong.",
     "tryAgain": "Try again"
+  },
+  "shareBar": {
+    "share": "Share",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "shareOn": "Share on {{network}}"
+  },
+  "searchBox": {
+    "trigger": "Search…",
+    "open": "Open search",
+    "placeholder": "Search topics and categories",
+    "cancel": "Cancel",
+    "close": "Close search",
+    "results": "Search results",
+    "recent": "Recent searches",
+    "clearRecent": "Clear",
+    "browse": "Browse categories",
+    "minChars": "Type at least 2 characters to search.",
+    "noResults": "No results for “{{query}}”",
+    "noResultsHint": "Check the spelling or try a shorter word.",
+    "seeAll": "See all results for “{{query}}”",
+    "hintNavigate": "to move",
+    "hintOpen": "to open",
+    "hintClose": "to close"
+  },
+  "footer": {
+    "explore": "Explore",
+    "getApp": "Get the Android app",
+    "backToTop": "Back to top",
+    "privacy": "Privacy policy",
+    "rights": "All rights reserved."
   }
 }

@@ -234,10 +234,6 @@
     "views_other": "{{count}} vues",
     "updated": "Mis à jour le {{date}}",
     "shareTitle": "Partager ce sujet",
-    "share": "Partager",
-    "copyLink": "Copier le lien",
-    "linkCopied": "Lien copié",
-    "shareOn": "Partager sur {{network}}",
     "moreIn": "Plus dans {{category}}",
     "seeAll": "Tout voir",
     "noComments": "Aucun commentaire pour l'instant. Soyez le premier à partager votre avis.",
@@ -248,5 +244,36 @@
     "notFoundTitle": "Ce sujet n'est pas disponible",
     "notFoundHint": "Il a peut-être été déplacé ou supprimé, ou le lien est incorrect.",
     "tryAgain": "Réessayer"
+  },
+  "shareBar": {
+    "share": "Partager",
+    "copyLink": "Copier le lien",
+    "linkCopied": "Lien copié",
+    "shareOn": "Partager sur {{network}}"
+  },
+  "searchBox": {
+    "trigger": "Rechercher…",
+    "open": "Ouvrir la recherche",
+    "placeholder": "Rechercher des sujets et des catégories",
+    "cancel": "Annuler",
+    "close": "Fermer la recherche",
+    "results": "Résultats de recherche",
+    "recent": "Recherches récentes",
+    "clearRecent": "Effacer",
+    "browse": "Parcourir les catégories",
+    "minChars": "Saisissez au moins 2 caractères.",
+    "noResults": "Aucun résultat pour « {{query}} »",
+    "noResultsHint": "Vérifiez l'orthographe ou essayez un mot plus court.",
+    "seeAll": "Voir tous les résultats pour « {{query}} »",
+    "hintNavigate": "pour naviguer",
+    "hintOpen": "pour ouvrir",
+    "hintClose": "pour fermer"
+  },
+  "footer": {
+    "explore": "Explorer",
+    "getApp": "Télécharger l'application Android",
+    "backToTop": "Haut de page",
+    "privacy": "Politique de confidentialité",
+    "rights": "Tous droits réservés."
   }
 }

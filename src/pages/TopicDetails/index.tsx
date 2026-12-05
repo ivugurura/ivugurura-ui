@@ -5,6 +5,7 @@ import { Box, Button, Container, Grid } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 
+import { ShareBar } from '../../common/components/share/ShareBar';
 import { StateMessage } from '../../common/components/StateMessage';
 import { PageHelmet } from '../../common/components/wrappers';
 import { toLink } from '../../helpers/utils/constants';
@@ -14,7 +15,6 @@ import { PageRoutes } from '../../RoutesConstants';
 
 import { Comments } from './Comments';
 import { RelatedTopics } from './components/RelatedTopics';
-import { ShareBar } from './components/ShareBar';
 import { TopicArticle, TopicArticleSkeleton } from './components/TopicArticle';
 import { TopicHeader } from './components/TopicHeader';
 

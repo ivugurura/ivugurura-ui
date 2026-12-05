@@ -234,10 +234,6 @@
     "views_other": "Yasomwe inshuro {{count}}",
     "updated": "Byavuguruwe ku wa {{date}}",
     "shareTitle": "Sangiza abandi iki kigisho",
-    "share": "Sangiza",
-    "copyLink": "Koporora umurongo",
-    "linkCopied": "Umurongo wakoporowe",
-    "shareOn": "Sangiza kuri {{network}}",
     "moreIn": "Ibindi muri {{category}}",
     "seeAll": "Reba byose",
     "noComments": "Nta gitekerezo kiratangwa. Ba uwa mbere mu gutanga igitekerezo.",
@@ -248,5 +244,36 @@
     "notFoundTitle": "Iki kigisho ntikiboneka",
     "notFoundHint": "Gishobora kuba cyarimuwe cyangwa cyarasibwe, cyangwa umurongo ukaba utari wo.",
     "tryAgain": "Ongera ugerageze"
+  },
+  "shareBar": {
+    "share": "Sangiza",
+    "copyLink": "Koporora umurongo",
+    "linkCopied": "Umurongo wakoporowe",
+    "shareOn": "Sangiza kuri {{network}}"
+  },
+  "searchBox": {
+    "trigger": "Shakisha…",
+    "open": "Fungura ishakiro",
+    "placeholder": "Shakisha ibyigisho n'ibyiciro",
+    "cancel": "Hagarika",
+    "close": "Funga ishakiro",
+    "results": "Ibyabonetse",
+    "recent": "Ibyo uheruka gushakisha",
+    "clearRecent": "Siba",
+    "browse": "Reba ibyiciro",
+    "minChars": "Andika nibura inyuguti 2 kugira ngo ushakishe.",
+    "noResults": "Nta cyabonetse kuri “{{query}}”",
+    "noResultsHint": "Reba neza uko wanditse cyangwa ugerageze ijambo rigufi.",
+    "seeAll": "Reba ibyabonetse byose kuri “{{query}}”",
+    "hintNavigate": "kugenda",
+    "hintOpen": "gufungura",
+    "hintClose": "gufunga"
+  },
+  "footer": {
+    "explore": "Sura",
+    "getApp": "Kuramo porogaramu ya Android",
+    "backToTop": "Subira hejuru",
+    "privacy": "Politiki y'ibanga",
+    "rights": "Uburenganzira bwose burasigasiwe."
   }
 }

@@ -234,10 +234,6 @@
     "views_other": "Imetazamwa mara {{count}}",
     "updated": "Imesasishwa {{date}}",
     "shareTitle": "Shiriki somo hili",
-    "share": "Shiriki",
-    "copyLink": "Nakili kiungo",
-    "linkCopied": "Kiungo kimenakiliwa",
-    "shareOn": "Shiriki kwenye {{network}}",
     "moreIn": "Zaidi katika {{category}}",
     "seeAll": "Tazama yote",
     "noComments": "Bado hakuna maoni. Kuwa wa kwanza kutoa maoni yako.",
@@ -248,5 +244,36 @@
     "notFoundTitle": "Somo hili halipatikani",
     "notFoundHint": "Huenda limehamishwa au kufutwa, au kiungo si sahihi.",
     "tryAgain": "Jaribu tena"
+  },
+  "shareBar": {
+    "share": "Shiriki",
+    "copyLink": "Nakili kiungo",
+    "linkCopied": "Kiungo kimenakiliwa",
+    "shareOn": "Shiriki kwenye {{network}}"
+  },
+  "searchBox": {
+    "trigger": "Tafuta…",
+    "open": "Fungua utafutaji",
+    "placeholder": "Tafuta masomo na kategoria",
+    "cancel": "Ghairi",
+    "close": "Funga utafutaji",
+    "results": "Matokeo ya utafutaji",
+    "recent": "Utafutaji wa hivi karibuni",
+    "clearRecent": "Futa",
+    "browse": "Vinjari kategoria",
+    "minChars": "Andika angalau herufi 2 ili kutafuta.",
+    "noResults": "Hakuna matokeo ya “{{query}}”",
+    "noResultsHint": "Angalia tahajia au jaribu neno fupi zaidi.",
+    "seeAll": "Tazama matokeo yote ya “{{query}}”",
+    "hintNavigate": "kusogea",
+    "hintOpen": "kufungua",
+    "hintClose": "kufunga"
+  },
+  "footer": {
+    "explore": "Gundua",
+    "getApp": "Pakua programu ya Android",
+    "backToTop": "Rudi juu",
+    "privacy": "Sera ya faragha",
+    "rights": "Haki zote zimehifadhiwa."
   }
 }

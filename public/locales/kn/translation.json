@@ -227,5 +227,26 @@
     "errorHint": "Reba murandasi yawe wongere ugerageze.",
     "retry": "Ongera ugerageze",
     "searchCrumb": "Gushakisha: “{{search}}”"
+  },
+  "topicPage": {
+    "minRead": "Iminota {{count}} yo gusoma",
+    "views_one": "Yasomwe inshuro {{count}}",
+    "views_other": "Yasomwe inshuro {{count}}",
+    "updated": "Byavuguruwe ku wa {{date}}",
+    "shareTitle": "Sangiza abandi iki kigisho",
+    "share": "Sangiza",
+    "copyLink": "Koporora umurongo",
+    "linkCopied": "Umurongo wakoporowe",
+    "shareOn": "Sangiza kuri {{network}}",
+    "moreIn": "Ibindi muri {{category}}",
+    "seeAll": "Reba byose",
+    "noComments": "Nta gitekerezo kiratangwa. Ba uwa mbere mu gutanga igitekerezo.",
+    "commentPending": "Murakoze! Igitekerezo cyanyu kizagaragara nyuma yo gusuzumwa.",
+    "optional": "si ngombwa",
+    "required": "Uyu mwanya ugomba kuzuzwa",
+    "invalidEmail": "Andika imeyili yemewe",
+    "notFoundTitle": "Iki kigisho ntikiboneka",
+    "notFoundHint": "Gishobora kuba cyarimuwe cyangwa cyarasibwe, cyangwa umurongo ukaba utari wo.",
+    "tryAgain": "Ongera ugerageze"
   }
 }

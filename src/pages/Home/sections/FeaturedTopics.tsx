@@ -1,23 +1,13 @@
 import { ArrowForward } from '@mui/icons-material';
-import {
-  Box,
-  ButtonBase,
-  Divider,
-  Grid,
-  Skeleton,
-  Stack,
-  Typography,
-} from '@mui/material';
-import parse from 'html-react-parser';
+import { Divider, Grid, Skeleton, Stack } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 
+import { Section } from '../../../common/components/sections';
 import {
-  Section,
-  clamp,
-  formatDate,
-} from '../../../common/components/sections';
-import { toAssetPath, toLink } from '../../../helpers/utils/constants';
+  TopicRow,
+  TopicRowSkeleton,
+} from '../../../common/components/TopicRow';
+import { toLink } from '../../../helpers/utils/constants';
 import { actions, initials, type QueryHook } from '../../../redux/actions';
 import { PageRoutes } from '../../../RoutesConstants';
 import TopicItem from '../../TopicItem';
@@ -27,108 +17,6 @@ interface FeaturedTopicsProps {
   /** Topics shown in the list beside the featured one. */
   listSize?: number;
 }
-
-const thumbSize = { xs: 96, sm: 148 };
-
-/** Compact horizontal row: thumbnail, date, title and a short excerpt. */
-const TopicRow = ({ topic }: { topic: APP.ITopic }) => (
-  <ButtonBase
-    component={Link}
-    to={toLink(`topics/${topic.slug}`)}
-    sx={{
-      width: 1,
-      p: 1.5,
-      gap: 2,
-      borderRadius: 2,
-      alignItems: 'flex-start',
-      justifyContent: 'flex-start',
-      textAlign: 'left',
-      transition: 'background-color 0.2s ease',
-      '& img': { transition: 'transform 0.4s ease' },
-      '&:hover': { bgcolor: 'action.hover' },
-      '&:hover img': { transform: 'scale(1.05)' },
-      '&:hover .title': { color: 'primary.main' },
-    }}
-  >
-    <Box
-      sx={{
-        flexShrink: 0,
-        width: thumbSize,
-        aspectRatio: '4 / 3',
-        borderRadius: 1.5,
-        overflow: 'hidden',
-        bgcolor: 'grey.100',
-      }}
-    >
-      <Box
-        component="img"
-        src={toAssetPath(topic.coverImage)}
-        alt=""
-        loading="lazy"
-        sx={{ width: 1, height: 1, objectFit: 'cover', display: 'block' }}
-      />
-    </Box>
-    <Box sx={{ minWidth: 0 }}>
-      <Typography
-        variant="body2"
-        component="p"
-        sx={{
-          color: 'primary.main',
-          fontWeight: 600,
-          letterSpacing: '0.06em',
-          textTransform: 'uppercase',
-          mb: 0.5,
-        }}
-      >
-        {formatDate(topic.updatedAt)}
-      </Typography>
-      <Typography
-        className="title"
-        variant="h6"
-        component="h3"
-        sx={{
-          fontWeight: 600,
-          lineHeight: 1.35,
-          transition: 'color 0.2s ease',
-          ...clamp(2),
-        }}
-      >
-        {topic.title}
-      </Typography>
-      <Box
-        sx={{
-          ...clamp(2),
-          display: { xs: 'none', sm: '-webkit-box' },
-          mt: 0.5,
-          color: 'text.secondary',
-          typography: 'body1',
-          lineHeight: 1.6,
-          '& p': { m: 0, display: 'inline' },
-        }}
-      >
-        {parse(topic.content || '')}
-      </Box>
-    </Box>
-  </ButtonBase>
-);
-
-const RowSkeleton = () => (
-  <Stack direction="row" spacing={2} sx={{ p: 1.5 }}>
-    <Skeleton
-      variant="rounded"
-      sx={{
-        flexShrink: 0,
-        width: thumbSize,
-        height: { xs: 72, sm: 111 },
-      }}
-    />
-    <Box sx={{ flex: 1 }}>
-      <Skeleton width="30%" />
-      <Skeleton width="90%" height={28} />
-      <Skeleton width="70%" />
-    </Box>
-  </Stack>
-);
 
 /** Topics an admin marked for the home page: one large card plus a list. */
 export const FeaturedTopics = ({
@@ -181,7 +69,7 @@ export const FeaturedTopics = ({
             >
               {isFetching
                 ? Array.from({ length: listSize }, (_, i) => (
-                    <RowSkeleton key={i} />
+                    <TopicRowSkeleton key={i} />
                   ))
                 : list.map((topic) => (
                     <TopicRow key={topic.slug} topic={topic} />

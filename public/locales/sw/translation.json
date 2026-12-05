@@ -227,5 +227,26 @@
     "errorHint": "Angalia muunganisho wako kisha ujaribu tena.",
     "retry": "Jaribu tena",
     "searchCrumb": "Utafutaji: “{{search}}”"
+  },
+  "topicPage": {
+    "minRead": "Dakika {{count}} za kusoma",
+    "views_one": "Imetazamwa mara {{count}}",
+    "views_other": "Imetazamwa mara {{count}}",
+    "updated": "Imesasishwa {{date}}",
+    "shareTitle": "Shiriki somo hili",
+    "share": "Shiriki",
+    "copyLink": "Nakili kiungo",
+    "linkCopied": "Kiungo kimenakiliwa",
+    "shareOn": "Shiriki kwenye {{network}}",
+    "moreIn": "Zaidi katika {{category}}",
+    "seeAll": "Tazama yote",
+    "noComments": "Bado hakuna maoni. Kuwa wa kwanza kutoa maoni yako.",
+    "commentPending": "Asante! Maoni yako yataonekana baada ya kukaguliwa.",
+    "optional": "si lazima",
+    "required": "Sehemu hii inahitajika",
+    "invalidEmail": "Weka barua pepe sahihi",
+    "notFoundTitle": "Somo hili halipatikani",
+    "notFoundHint": "Huenda limehamishwa au kufutwa, au kiungo si sahihi.",
+    "tryAgain": "Jaribu tena"
   }
 }

@@ -227,5 +227,26 @@
     "errorHint": "Vérifiez votre connexion et réessayez.",
     "retry": "Réessayer",
     "searchCrumb": "Recherche : « {{search}} »"
+  },
+  "topicPage": {
+    "minRead": "{{count}} min de lecture",
+    "views_one": "{{count}} vue",
+    "views_other": "{{count}} vues",
+    "updated": "Mis à jour le {{date}}",
+    "shareTitle": "Partager ce sujet",
+    "share": "Partager",
+    "copyLink": "Copier le lien",
+    "linkCopied": "Lien copié",
+    "shareOn": "Partager sur {{network}}",
+    "moreIn": "Plus dans {{category}}",
+    "seeAll": "Tout voir",
+    "noComments": "Aucun commentaire pour l'instant. Soyez le premier à partager votre avis.",
+    "commentPending": "Merci ! Votre commentaire apparaîtra après sa validation.",
+    "optional": "facultatif",
+    "required": "Ce champ est obligatoire",
+    "invalidEmail": "Saisissez une adresse e-mail valide",
+    "notFoundTitle": "Ce sujet n'est pas disponible",
+    "notFoundHint": "Il a peut-être été déplacé ou supprimé, ou le lien est incorrect.",
+    "tryAgain": "Réessayer"
   }
 }

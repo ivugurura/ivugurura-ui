@@ -6,15 +6,17 @@ import {
   List,
   ListItemButton,
   ListItemText,
-  Typography,
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
-import { eyebrowSx } from '../../../common/components/sections';
+import {
+  belowNavbar,
+  SidebarHeading,
+  stickySidebarSx,
+} from '../../../common/components/sections';
 
 import { CategoryChipsSkeleton, CategoryListSkeleton } from './skeletons';
-import { belowNavbar } from './stickyOffset';
 
 interface CategoryNavProps {
   categories: APP.ICategory[];
@@ -60,21 +62,9 @@ export const CategorySidebar = ({
     <Box
       component="nav"
       aria-label={t('topicsPage.categories')}
-      sx={(theme) => ({
-        position: 'sticky',
-        ...belowNavbar(theme, 24),
-        maxHeight: 'calc(100vh - 112px)',
-        overflowY: 'auto',
-        overscrollBehavior: 'contain',
-      })}
+      sx={stickySidebarSx}
     >
-      <Typography
-        variant="body2"
-        component="h2"
-        sx={{ ...eyebrowSx, color: 'text.secondary', px: 2, mb: 1 }}
-      >
-        {t('topicsPage.categories')}
-      </Typography>
+      <SidebarHeading>{t('topicsPage.categories')}</SidebarHeading>
       {loading ? (
         <CategoryListSkeleton />
       ) : (

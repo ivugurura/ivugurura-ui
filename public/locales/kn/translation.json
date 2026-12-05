@@ -208,5 +208,72 @@
       "fAdmin": "Admin",
       "fEditor": "Umwanditsi"
     }
+  },
+  "topicsPage": {
+    "categories": "Ibyiciro",
+    "searchLabel": "Shakisha ibyigisho",
+    "searchPlaceholder": "Shakisha ukoresheje umutwe w'ikigisho",
+    "resultsCount_one": "Ikigisho {{count}}",
+    "resultsCount_other": "Ibyigisho {{count}}",
+    "inCategory": "muri {{category}}",
+    "forSearch": "bihuye na “{{search}}”",
+    "clearFilters": "Kuraho ibyo wahisemo",
+    "clearSearch": "Siba ibyo washakishije",
+    "noTopicsTitle": "Nta kigisho cyabonetse",
+    "noTopicsHint": "Gerageza irindi jambo cyangwa urebe ibyiciro byose.",
+    "noTopicsEmpty": "Nta byigisho biraboneka hano.",
+    "browseAll": "Reba ibyigisho byose",
+    "errorTitle": "Ntibyashobotse kubona ibyigisho",
+    "errorHint": "Reba murandasi yawe wongere ugerageze.",
+    "retry": "Ongera ugerageze",
+    "searchCrumb": "Gushakisha: “{{search}}”"
+  },
+  "topicPage": {
+    "minRead": "Iminota {{count}} yo gusoma",
+    "views_one": "Yasomwe inshuro {{count}}",
+    "views_other": "Yasomwe inshuro {{count}}",
+    "updated": "Byavuguruwe ku wa {{date}}",
+    "shareTitle": "Sangiza abandi iki kigisho",
+    "moreIn": "Ibindi muri {{category}}",
+    "seeAll": "Reba byose",
+    "noComments": "Nta gitekerezo kiratangwa. Ba uwa mbere mu gutanga igitekerezo.",
+    "commentPending": "Murakoze! Igitekerezo cyanyu kizagaragara nyuma yo gusuzumwa.",
+    "optional": "si ngombwa",
+    "required": "Uyu mwanya ugomba kuzuzwa",
+    "invalidEmail": "Andika imeyili yemewe",
+    "notFoundTitle": "Iki kigisho ntikiboneka",
+    "notFoundHint": "Gishobora kuba cyarimuwe cyangwa cyarasibwe, cyangwa umurongo ukaba utari wo.",
+    "tryAgain": "Ongera ugerageze"
+  },
+  "shareBar": {
+    "share": "Sangiza",
+    "copyLink": "Koporora umurongo",
+    "linkCopied": "Umurongo wakoporowe",
+    "shareOn": "Sangiza kuri {{network}}"
+  },
+  "searchBox": {
+    "trigger": "Shakisha…",
+    "open": "Fungura ishakiro",
+    "placeholder": "Shakisha ibyigisho n'ibyiciro",
+    "cancel": "Hagarika",
+    "close": "Funga ishakiro",
+    "results": "Ibyabonetse",
+    "recent": "Ibyo uheruka gushakisha",
+    "clearRecent": "Siba",
+    "browse": "Reba ibyiciro",
+    "minChars": "Andika nibura inyuguti 2 kugira ngo ushakishe.",
+    "noResults": "Nta cyabonetse kuri “{{query}}”",
+    "noResultsHint": "Reba neza uko wanditse cyangwa ugerageze ijambo rigufi.",
+    "seeAll": "Reba ibyabonetse byose kuri “{{query}}”",
+    "hintNavigate": "kugenda",
+    "hintOpen": "gufungura",
+    "hintClose": "gufunga"
+  },
+  "footer": {
+    "explore": "Sura",
+    "getApp": "Kuramo porogaramu ya Android",
+    "backToTop": "Subira hejuru",
+    "privacy": "Politiki y'ibanga",
+    "rights": "Uburenganzira bwose burasigasiwe."
   }
 }

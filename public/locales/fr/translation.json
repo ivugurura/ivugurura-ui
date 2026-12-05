@@ -208,5 +208,72 @@
       "fAdmin": "Administrateur",
       "fEditor": "Éditeur"
     }
+  },
+  "topicsPage": {
+    "categories": "Catégories",
+    "searchLabel": "Rechercher des sujets",
+    "searchPlaceholder": "Rechercher par titre",
+    "resultsCount_one": "{{count}} sujet",
+    "resultsCount_other": "{{count}} sujets",
+    "inCategory": "dans {{category}}",
+    "forSearch": "pour « {{search}} »",
+    "clearFilters": "Effacer les filtres",
+    "clearSearch": "Effacer la recherche",
+    "noTopicsTitle": "Aucun sujet trouvé",
+    "noTopicsHint": "Essayez un autre mot ou parcourez toutes les catégories.",
+    "noTopicsEmpty": "Il n'y a pas encore de sujets ici.",
+    "browseAll": "Voir tous les sujets",
+    "errorTitle": "Impossible de charger les sujets",
+    "errorHint": "Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer",
+    "searchCrumb": "Recherche : « {{search}} »"
+  },
+  "topicPage": {
+    "minRead": "{{count}} min de lecture",
+    "views_one": "{{count}} vue",
+    "views_other": "{{count}} vues",
+    "updated": "Mis à jour le {{date}}",
+    "shareTitle": "Partager ce sujet",
+    "moreIn": "Plus dans {{category}}",
+    "seeAll": "Tout voir",
+    "noComments": "Aucun commentaire pour l'instant. Soyez le premier à partager votre avis.",
+    "commentPending": "Merci ! Votre commentaire apparaîtra après sa validation.",
+    "optional": "facultatif",
+    "required": "Ce champ est obligatoire",
+    "invalidEmail": "Saisissez une adresse e-mail valide",
+    "notFoundTitle": "Ce sujet n'est pas disponible",
+    "notFoundHint": "Il a peut-être été déplacé ou supprimé, ou le lien est incorrect.",
+    "tryAgain": "Réessayer"
+  },
+  "shareBar": {
+    "share": "Partager",
+    "copyLink": "Copier le lien",
+    "linkCopied": "Lien copié",
+    "shareOn": "Partager sur {{network}}"
+  },
+  "searchBox": {
+    "trigger": "Rechercher…",
+    "open": "Ouvrir la recherche",
+    "placeholder": "Rechercher des sujets et des catégories",
+    "cancel": "Annuler",
+    "close": "Fermer la recherche",
+    "results": "Résultats de recherche",
+    "recent": "Recherches récentes",
+    "clearRecent": "Effacer",
+    "browse": "Parcourir les catégories",
+    "minChars": "Saisissez au moins 2 caractères.",
+    "noResults": "Aucun résultat pour « {{query}} »",
+    "noResultsHint": "Vérifiez l'orthographe ou essayez un mot plus court.",
+    "seeAll": "Voir tous les résultats pour « {{query}} »",
+    "hintNavigate": "pour naviguer",
+    "hintOpen": "pour ouvrir",
+    "hintClose": "pour fermer"
+  },
+  "footer": {
+    "explore": "Explorer",
+    "getApp": "Télécharger l'application Android",
+    "backToTop": "Haut de page",
+    "privacy": "Politique de confidentialité",
+    "rights": "Tous droits réservés."
   }
 }

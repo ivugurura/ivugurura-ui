@@ -3,21 +3,15 @@ import {
   Radio as RadioIcon,
   YouTube as YouTubeIcon,
 } from '@mui/icons-material';
-import {
-  alpha,
-  Box,
-  Button,
-  Container,
-  Stack,
-  Typography,
-} from '@mui/material';
+import { alpha, Box, Button, Container, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
-type HomeSection = 'radio' | 'youtube';
-
-interface HomeWelcomePageProps {
-  onScrollTo: (section: HomeSection) => void;
-}
+import {
+  eyebrowSx,
+  outlinedOnDarkSx,
+  scrollToSection,
+  SECTION_IDS,
+} from '../../../common/components/sections';
 
 /** Split "verse text - Book 24:14" into its text and reference. */
 const splitVerse = (verse: string) => {
@@ -36,7 +30,8 @@ const ctaSx = {
   width: { xs: '100%', sm: 'auto' },
 } as const;
 
-export const HomeWelcome = ({ onScrollTo }: HomeWelcomePageProps) => {
+/** Welcome banner with the Matthew 24:14 verse and shortcuts to radio and videos. */
+export const Hero = () => {
   const { t } = useTranslation();
   const { text, reference } = splitVerse(t('mathew2414'));
 
@@ -44,7 +39,6 @@ export const HomeWelcome = ({ onScrollTo }: HomeWelcomePageProps) => {
     <Box
       component="section"
       sx={({ palette }) => ({
-        position: 'relative',
         display: 'flex',
         alignItems: 'center',
         minHeight: { md: 520 },
@@ -80,12 +74,7 @@ export const HomeWelcome = ({ onScrollTo }: HomeWelcomePageProps) => {
             <Typography
               variant="body2"
               component="p"
-              sx={{
-                color: alpha('#fff', 0.85),
-                fontWeight: 600,
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-              }}
+              sx={{ ...eyebrowSx, color: 'primary.light' }}
             >
               {t('welcome')}
             </Typography>
@@ -141,12 +130,8 @@ export const HomeWelcome = ({ onScrollTo }: HomeWelcomePageProps) => {
               variant="contained"
               size="large"
               startIcon={<RadioIcon />}
-              onClick={() => onScrollTo('radio')}
-              sx={{
-                ...ctaSx,
-                bgcolor: 'primary.main',
-                '&:hover': { bgcolor: 'primary.dark' },
-              }}
+              onClick={() => scrollToSection(SECTION_IDS.radio)}
+              sx={ctaSx}
             >
               {t('listenRadio')}
             </Button>
@@ -154,16 +139,8 @@ export const HomeWelcome = ({ onScrollTo }: HomeWelcomePageProps) => {
               variant="outlined"
               size="large"
               startIcon={<YouTubeIcon />}
-              onClick={() => onScrollTo('youtube')}
-              sx={{
-                ...ctaSx,
-                color: 'common.white',
-                borderColor: alpha('#fff', 0.5),
-                '&:hover': {
-                  borderColor: 'common.white',
-                  bgcolor: alpha('#fff', 0.08),
-                },
-              }}
+              onClick={() => scrollToSection(SECTION_IDS.videos)}
+              sx={{ ...ctaSx, ...outlinedOnDarkSx }}
             >
               {t('watch')}
             </Button>

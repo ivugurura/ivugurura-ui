@@ -1,70 +1,107 @@
-import React from 'react';
+import React, { useState } from 'react';
 
+import { ShareOutlined } from '@mui/icons-material';
 import {
-  Facebook as FacebookIcon,
-  ShareOutlined,
-  Twitter as TwitterIcon,
-  WhatsApp as WhatsAppIcon,
-} from '@mui/icons-material';
-import type { Theme } from '@mui/material';
+  Box,
+  Button,
+  IconButton,
+  Popover,
+  Tooltip,
+  Typography,
+  type Theme,
+} from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import {
-  FacebookShareButton,
-  TwitterShareButton,
-  WhatsappShareButton,
-} from 'react-share';
 
-import { RRVDropdown } from './RRVDropdown';
+import {
+  nativeShare,
+  prefersNativeShare,
+  ShareBar,
+  type ShareChannel,
+} from './share/ShareBar';
 
 interface RRVShareProps {
-  onShare?: (event: React.MouseEvent<HTMLButtonElement>, link: string) => void;
   href: string;
   title: string;
+  /** Show "Share" beside the icon. */
   displayText?: boolean;
+  /** Icon color, e.g. white on dark lists. */
   color?: string | ((theme: Theme) => string);
+  /** Called with the channel the reader picked (e.g. to count shares). */
+  onShare?: (channel: ShareChannel) => void;
 }
+
+/**
+ * Compact share trigger for cards and list rows. Touch devices get the
+ * system share sheet; elsewhere a popover shows the share buttons.
+ */
 export const RRVShare: React.FC<RRVShareProps> = ({
-  onShare,
   href = '',
   title = '',
   displayText = true,
   color,
+  onShare,
 }) => {
   const { t } = useTranslation();
-  const shareOptions = [
-    {
-      wrapper: WhatsappShareButton,
-      startIcon: WhatsAppIcon,
-      title: 'WhatsApp',
-    },
-    {
-      wrapper: FacebookShareButton,
-      startIcon: FacebookIcon,
-      title: 'Facebook',
-    },
-    { wrapper: TwitterShareButton, startIcon: TwitterIcon, title: 'Twitter' },
-  ].map(
-    ({ wrapper: ShareWrapper, startIcon: StartIcon, title: shareTitle }) => (
-      <ShareWrapper
-        hashtag={`#${title}`}
-        onClick={onShare}
-        quote={title}
-        url={href}
-        key={shareTitle}
-      >
-        <StartIcon /> {shareTitle}
-      </ShareWrapper>
-    ),
-  );
-  return (
-    <RRVDropdown
-      buttonProps={{
-        startIcon: <ShareOutlined sx={{ color }} />,
-      }}
-      title={displayText && t('actions.share')}
-      options={shareOptions}
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const label = t('shareBar.share');
+
+  const open = (event: React.MouseEvent<HTMLElement>) => {
+    if (prefersNativeShare()) {
+      onShare?.('native');
+      void nativeShare(title, href);
+      return;
+    }
+    setAnchor(event.currentTarget);
+  };
+
+  const trigger = displayText ? (
+    <Button
       variant="text"
-      share
-    />
+      onClick={open}
+      startIcon={<ShareOutlined sx={{ color }} />}
+      aria-haspopup="dialog"
+    >
+      {label}
+    </Button>
+  ) : (
+    <Tooltip title={label}>
+      <IconButton onClick={open} aria-label={label} aria-haspopup="dialog">
+        <ShareOutlined fontSize="small" sx={{ color }} />
+      </IconButton>
+    </Tooltip>
+  );
+
+  return (
+    <>
+      {trigger}
+      <Popover
+        open={Boolean(anchor)}
+        anchorEl={anchor}
+        onClose={() => setAnchor(null)}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+        transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+        slotProps={{ paper: { sx: { borderRadius: 3, mt: 0.5 } } }}
+      >
+        <Box sx={{ p: 2 }}>
+          <Typography
+            variant="body2"
+            sx={{ fontWeight: 600, mb: 1.5, maxWidth: 220 }}
+            noWrap
+            title={title}
+          >
+            {label}: {title}
+          </Typography>
+          <ShareBar
+            url={href}
+            title={title}
+            native={false}
+            onShare={(channel) => {
+              onShare?.(channel);
+              if (channel !== 'copy') setAnchor(null);
+            }}
+          />
+        </Box>
+      </Popover>
+    </>
   );
 };

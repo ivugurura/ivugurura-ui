@@ -208,5 +208,72 @@
       "fAdmin": "Admin",
       "fEditor": "Editor"
     }
+  },
+  "topicsPage": {
+    "categories": "Categories",
+    "searchLabel": "Search topics",
+    "searchPlaceholder": "Search by topic title",
+    "resultsCount_one": "{{count}} topic",
+    "resultsCount_other": "{{count}} topics",
+    "inCategory": "in {{category}}",
+    "forSearch": "for “{{search}}”",
+    "clearFilters": "Clear filters",
+    "clearSearch": "Clear search",
+    "noTopicsTitle": "No topics found",
+    "noTopicsHint": "Try another word or browse all categories.",
+    "noTopicsEmpty": "There are no topics here yet.",
+    "browseAll": "Browse all topics",
+    "errorTitle": "We couldn't load the topics",
+    "errorHint": "Check your connection and try again.",
+    "retry": "Try again",
+    "searchCrumb": "Search: “{{search}}”"
+  },
+  "topicPage": {
+    "minRead": "{{count}} min read",
+    "views_one": "{{count}} view",
+    "views_other": "{{count}} views",
+    "updated": "Updated {{date}}",
+    "shareTitle": "Share this topic",
+    "moreIn": "More in {{category}}",
+    "seeAll": "See all",
+    "noComments": "No comments yet. Be the first to share your thoughts.",
+    "commentPending": "Thank you! Your comment will appear once it has been reviewed.",
+    "optional": "optional",
+    "required": "This field is required",
+    "invalidEmail": "Enter a valid email address",
+    "notFoundTitle": "This topic isn't available",
+    "notFoundHint": "It may have been moved or removed, or the link may be wrong.",
+    "tryAgain": "Try again"
+  },
+  "shareBar": {
+    "share": "Share",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "shareOn": "Share on {{network}}"
+  },
+  "searchBox": {
+    "trigger": "Search…",
+    "open": "Open search",
+    "placeholder": "Search topics and categories",
+    "cancel": "Cancel",
+    "close": "Close search",
+    "results": "Search results",
+    "recent": "Recent searches",
+    "clearRecent": "Clear",
+    "browse": "Browse categories",
+    "minChars": "Type at least 2 characters to search.",
+    "noResults": "No results for “{{query}}”",
+    "noResultsHint": "Check the spelling or try a shorter word.",
+    "seeAll": "See all results for “{{query}}”",
+    "hintNavigate": "to move",
+    "hintOpen": "to open",
+    "hintClose": "to close"
+  },
+  "footer": {
+    "explore": "Explore",
+    "getApp": "Get the Android app",
+    "backToTop": "Back to top",
+    "privacy": "Privacy policy",
+    "rights": "All rights reserved."
   }
 }

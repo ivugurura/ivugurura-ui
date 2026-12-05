@@ -208,5 +208,72 @@
       "fAdmin": "Admin",
       "fEditor": "Mwandishi"
     }
+  },
+  "topicsPage": {
+    "categories": "Kategoria",
+    "searchLabel": "Tafuta masomo",
+    "searchPlaceholder": "Tafuta kwa kichwa cha somo",
+    "resultsCount_one": "Somo {{count}}",
+    "resultsCount_other": "Masomo {{count}}",
+    "inCategory": "katika {{category}}",
+    "forSearch": "yanayolingana na “{{search}}”",
+    "clearFilters": "Ondoa vichujio",
+    "clearSearch": "Futa utafutaji",
+    "noTopicsTitle": "Hakuna masomo yaliyopatikana",
+    "noTopicsHint": "Jaribu neno lingine au angalia kategoria zote.",
+    "noTopicsEmpty": "Bado hakuna masomo hapa.",
+    "browseAll": "Angalia masomo yote",
+    "errorTitle": "Imeshindwa kupakia masomo",
+    "errorHint": "Angalia muunganisho wako kisha ujaribu tena.",
+    "retry": "Jaribu tena",
+    "searchCrumb": "Utafutaji: “{{search}}”"
+  },
+  "topicPage": {
+    "minRead": "Dakika {{count}} za kusoma",
+    "views_one": "Imetazamwa mara {{count}}",
+    "views_other": "Imetazamwa mara {{count}}",
+    "updated": "Imesasishwa {{date}}",
+    "shareTitle": "Shiriki somo hili",
+    "moreIn": "Zaidi katika {{category}}",
+    "seeAll": "Tazama yote",
+    "noComments": "Bado hakuna maoni. Kuwa wa kwanza kutoa maoni yako.",
+    "commentPending": "Asante! Maoni yako yataonekana baada ya kukaguliwa.",
+    "optional": "si lazima",
+    "required": "Sehemu hii inahitajika",
+    "invalidEmail": "Weka barua pepe sahihi",
+    "notFoundTitle": "Somo hili halipatikani",
+    "notFoundHint": "Huenda limehamishwa au kufutwa, au kiungo si sahihi.",
+    "tryAgain": "Jaribu tena"
+  },
+  "shareBar": {
+    "share": "Shiriki",
+    "copyLink": "Nakili kiungo",
+    "linkCopied": "Kiungo kimenakiliwa",
+    "shareOn": "Shiriki kwenye {{network}}"
+  },
+  "searchBox": {
+    "trigger": "Tafuta…",
+    "open": "Fungua utafutaji",
+    "placeholder": "Tafuta masomo na kategoria",
+    "cancel": "Ghairi",
+    "close": "Funga utafutaji",
+    "results": "Matokeo ya utafutaji",
+    "recent": "Utafutaji wa hivi karibuni",
+    "clearRecent": "Futa",
+    "browse": "Vinjari kategoria",
+    "minChars": "Andika angalau herufi 2 ili kutafuta.",
+    "noResults": "Hakuna matokeo ya “{{query}}”",
+    "noResultsHint": "Angalia tahajia au jaribu neno fupi zaidi.",
+    "seeAll": "Tazama matokeo yote ya “{{query}}”",
+    "hintNavigate": "kusogea",
+    "hintOpen": "kufungua",
+    "hintClose": "kufunga"
+  },
+  "footer": {
+    "explore": "Gundua",
+    "getApp": "Pakua programu ya Android",
+    "backToTop": "Rudi juu",
+    "privacy": "Sera ya faragha",
+    "rights": "Haki zote zimehifadhiwa."
   }
 }

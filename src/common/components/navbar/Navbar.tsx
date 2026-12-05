@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import {
   ExpandLess,
@@ -10,6 +10,7 @@ import {
   AppBar,
   Box,
   Button,
+  ButtonBase,
   Collapse,
   Container,
   Divider,
@@ -27,11 +28,10 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { toLink } from '../../../helpers/utils/constants';
 import { useLang } from '../providers';
 import { RRVDropdown } from '../RRVDropdown';
-import { RRVSearch } from '../RRVSearch';
 import { SelectLanguage } from '../SelectLanguage';
 
 import { ContactModal } from './ContactModal';
-import { SearchModal } from './SearchModal';
+import { SearchDialog } from './SearchDialog';
 
 interface NavBarProps {
   navCategories?: APP.ICategory[];
@@ -63,12 +63,9 @@ export const NavBar: React.FC<NavBarProps> = ({ navCategories = [] }) => {
   const { pathname } = useLocation();
 
   const [openSearch, setOpenSearch] = useState(false);
-  const [searchKey, setSearchKey] = useState('');
   const [openContactForm, setOpenContactForm] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [expandedCategory, setExpandedCategory] = useState<string | null>(
-    null,
-  );
+  const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
 
   const links: NavLink[] = [
     { label: t('library.menuTitle'), link: 'library' },
@@ -83,12 +80,31 @@ export const NavBar: React.FC<NavBarProps> = ({ navCategories = [] }) => {
     navigate(toLink(link));
   };
 
-  const handleSearch = ({
-    target: { value },
-  }: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchKey(value);
-    setOpenSearch(true);
-  };
+  // Ctrl/⌘+K anywhere, or "/" when not typing, opens search.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const typing =
+        target?.isContentEditable ||
+        ['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName ?? '');
+      const shortcut =
+        ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') ||
+        (event.key === '/' && !typing);
+      if (shortcut) {
+        event.preventDefault();
+        setOpenSearch(true);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const isMac =
+    typeof navigator !== 'undefined' &&
+    /Mac|iPhone|iPad/.test(navigator.platform);
+  const searchSuggestions = navCategories
+    .flatMap((category) => category.categories ?? [])
+    .slice(0, 8);
 
   const logo = (
     <Typography
@@ -231,9 +247,49 @@ export const NavBar: React.FC<NavBarProps> = ({ navCategories = [] }) => {
                 {label}
               </Button>
             ))}
-            <Box sx={{ ml: 'auto' }}>
-              <RRVSearch value={searchKey} onChange={handleSearch} />
-            </Box>
+            <ButtonBase
+              onClick={() => setOpenSearch(true)}
+              aria-label={t('searchBox.open')}
+              aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
+              sx={{
+                ml: 'auto',
+                flexShrink: 0,
+                gap: 1,
+                pl: 1.5,
+                pr: 1,
+                height: 40,
+                width: { md: 180, lg: 240 },
+                justifyContent: 'flex-start',
+                borderRadius: 2,
+                color: 'rgba(255, 255, 255, 0.72)',
+                bgcolor: 'rgba(255, 255, 255, 0.08)',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                transition: 'background-color 0.2s ease',
+                '&:hover': { bgcolor: 'rgba(255, 255, 255, 0.14)' },
+                '&:focus-visible': {
+                  outline: '2px solid',
+                  outlineColor: 'primary.light',
+                },
+              }}
+            >
+              <SearchIcon fontSize="small" />
+              <Typography variant="body2" sx={{ flex: 1, textAlign: 'left' }}>
+                {t('searchBox.trigger')}
+              </Typography>
+              <Box
+                component="kbd"
+                sx={{
+                  display: { md: 'none', lg: 'block' },
+                  px: 0.75,
+                  fontFamily: 'inherit',
+                  fontSize: 12,
+                  borderRadius: 1,
+                  border: '1px solid rgba(255, 255, 255, 0.24)',
+                }}
+              >
+                {isMac ? '⌘K' : 'Ctrl K'}
+              </Box>
+            </ButtonBase>
           </Box>
 
           <IconButton
@@ -257,11 +313,10 @@ export const NavBar: React.FC<NavBarProps> = ({ navCategories = [] }) => {
       >
         {mobileDrawer}
       </Drawer>
-      <SearchModal
+      <SearchDialog
         open={openSearch}
         onClose={() => setOpenSearch(false)}
-        searchKey={searchKey}
-        setSearchKey={setSearchKey}
+        suggestions={searchSuggestions}
       />
       <ContactModal
         open={openContactForm}

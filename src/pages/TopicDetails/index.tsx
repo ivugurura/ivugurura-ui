@@ -1,144 +1,126 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 
-import {
-  Category as CategoryIcon,
-  ExpandMore as ExpandMoreIcon,
-  Home as HomeIcon,
-  RssFeed as RssFeedIcon,
-} from '@mui/icons-material';
-import { Box, Divider, Grid, Typography } from '@mui/material';
-import type { TFunction } from 'i18next';
-import moment from 'moment';
+import { ArticleOutlined as NotFoundIcon } from '@mui/icons-material';
+import { Box, Button, Container, Grid } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router';
+import { Link, useParams } from 'react-router-dom';
 
-import {
-  TopicDetailSkeleton,
-  TopicListItemSkeleton,
-} from '../../common/components/loaders';
-import {
-  RRVBreadcrumbs,
-  type Crumb,
-} from '../../common/components/RRVBreadcrumbs';
+import { ShareBar } from '../../common/components/share/ShareBar';
+import { StateMessage } from '../../common/components/StateMessage';
 import { PageHelmet } from '../../common/components/wrappers';
 import { toLink } from '../../helpers/utils/constants';
-import { actions, initials, type QueryHook } from '../../redux/actions';
+import { topicShareUrl } from '../../helpers/utils/topics';
+import { actions, type QueryHook } from '../../redux/actions';
+import { PageRoutes } from '../../RoutesConstants';
 
 import { Comments } from './Comments';
-import { TopicDetailsItem } from './TopicDetails.page';
-import { styles } from './TopicDetails.style';
+import { RelatedTopics } from './components/RelatedTopics';
+import { TopicArticle, TopicArticleSkeleton } from './components/TopicArticle';
+import { TopicHeader } from './components/TopicHeader';
 
-const initialTopicHomeNavs = (t: TFunction): Crumb[] => [
-  {
-    name: t('topics'),
-    route: toLink('topics'),
-    primaryIcon: HomeIcon,
-  },
-];
+const useViewTopic = actions.useViewTopicQuery as QueryHook<
+  APP.ITopic,
+  { slug: string }
+>;
+
 const TopicDetailPage = () => {
   const { t } = useTranslation();
-  const navigation = useNavigate();
   const { slug = '' } = useParams();
-  const useViewTopic = actions.useViewTopicQuery as QueryHook<
-    APP.ITopic,
-    { slug: string }
-  >;
-  const { data, isFetching } = useViewTopic({ slug });
-  const [topicNavs, setTopicNavs] = React.useState<Crumb[]>(
-    initialTopicHomeNavs(t),
-  );
+  const { currentData, isError, isFetching, refetch } = useViewTopic({
+    slug,
+  });
+  // `currentData` is empty while another topic loads: no stale flash.
+  const topic = currentData?.data;
+  const failed = isError && !isFetching;
+  const loading = !topic && !failed;
 
-  const { data: topic } = data || initials.dataObj<APP.ITopic>();
+  // Opening a related topic starts at the top.
   useEffect(() => {
-    if (topic?.slug && topic.category) {
-      const relatedCount = topic.category.relatedTopics.length;
-      const newNavs: Crumb[] = [
-        {
-          name: `${topic.category.name}(${relatedCount === 10 ? '10+' : relatedCount})`,
-          route: toLink(`topics/?t=${topic.category?.slug}`),
-          primaryIcon: CategoryIcon,
-          secondaryIcon: ExpandMoreIcon,
-        },
-        {
-          primaryIcon: RssFeedIcon,
-          name: topic.title,
-        },
-      ];
-      setTopicNavs(initialTopicHomeNavs(t).concat(newNavs));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [topic?.slug]);
+    window.scrollTo({ top: 0 });
+  }, [slug]);
+
+  if (failed) {
+    return (
+      <PageHelmet title={t('topicPage.notFoundTitle')}>
+        <TopicHeader loading={false} />
+        <Container maxWidth="md" sx={{ py: { xs: 4, md: 6 } }}>
+          <StateMessage
+            icon={<NotFoundIcon />}
+            title={t('topicPage.notFoundTitle')}
+            hint={t('topicPage.notFoundHint')}
+            action={
+              <>
+                <Button
+                  variant="contained"
+                  component={Link}
+                  to={toLink(PageRoutes.Topics)}
+                >
+                  {t('topicsPage.browseAll')}
+                </Button>
+                <Button variant="outlined" onClick={refetch}>
+                  {t('topicPage.tryAgain')}
+                </Button>
+              </>
+            }
+          />
+        </Container>
+      </PageHelmet>
+    );
+  }
 
   return (
-    <PageHelmet title={topic?.title}>
-      <Box>
-        <Grid size={{ md: 12 }}>
-          <RRVBreadcrumbs crumbs={topicNavs} />
-          <Box display="flex" flexDirection="column" alignItems="center" py={4}>
-            <Typography variant="h1" fontWeight={800}>
-              {topic.title}
-            </Typography>
-            <Typography variant="subtitle2" pt={2} fontSize={12}>
-              {`${t('updatedAt')} ${moment(topic.updatedAt).format('DD MMMM, YYYY')}`}
-            </Typography>
-          </Box>
-        </Grid>
-        <Grid container spacing={2} p={2}>
-          <Grid size={{ xs: 12, md: 3 }}>
-            <Grid container spacing={1}>
-              {isFetching ? (
-                <TopicListItemSkeleton totalItem={9} />
-              ) : (
-                <Box display="flex">
-                  <Divider
-                    orientation="vertical"
-                    sx={styles.dividers}
-                    flexItem
-                  />
-                  <Box>
-                    {topic?.category?.relatedTopics.map((rt) => (
-                      <Grid key={rt.slug} sx={{ width: '100%', flexGrow: 1 }}>
-                        <Typography
-                          variant="subtitle2"
-                          sx={styles.slug}
-                          onClick={() => {
-                            navigation(toLink(`topics/${rt.slug}`), {
-                              replace: true,
-                            });
-                          }}
-                          pb={2}
-                        >
-                          {rt.title}
-                        </Typography>
-                      </Grid>
-                    ))}
-                  </Box>
-                </Box>
-              )}
-            </Grid>
-          </Grid>
-          <Grid size={{ xs: 12, md: 9 }}>
-            <Grid container>
-              <Grid size={{ md: 12 }}>
-                {isFetching ? (
-                  <TopicDetailSkeleton />
-                ) : (
-                  topic && <TopicDetailsItem topic={topic} />
-                )}
-              </Grid>
-            </Grid>
-          </Grid>
-        </Grid>
-        <Grid container spacing={2} display="flex" justifyContent="center">
-          <Grid size={10}>
-            {topic.slug && (
-              <Box>
-                <Comments slug={topic.slug} />
+    <PageHelmet title={topic?.title} description={topic?.description}>
+      <TopicHeader topic={topic} loading={loading} />
+      <Container maxWidth="lg" sx={{ pb: { xs: 6, md: 10 } }}>
+        <Grid container columnSpacing={{ md: 6 }}>
+          <Grid size={{ xs: 12, md: 8 }}>
+            {topic ? <TopicArticle topic={topic} /> : <TopicArticleSkeleton />}
+
+            {topic && (
+              <Box
+                sx={{
+                  mt: 5,
+                  p: { xs: 2, sm: 2.5 },
+                  display: 'flex',
+                  flexDirection: { xs: 'column', sm: 'row' },
+                  alignItems: { sm: 'center' },
+                  justifyContent: 'space-between',
+                  gap: 2,
+                  borderRadius: 3,
+                  bgcolor: 'grey.50',
+                  border: 1,
+                  borderColor: 'divider',
+                }}
+              >
+                <Box sx={{ fontWeight: 600 }}>{t('topicPage.shareTitle')}</Box>
+                <ShareBar url={topicShareUrl(topic.slug)} title={topic.title} />
               </Box>
             )}
+
+            {/* Phones and tablets: related topics come after the article. */}
+            <Box sx={{ display: { md: 'none' } }}>
+              <RelatedTopics
+                category={topic?.category}
+                loading={loading}
+                variant="inline"
+                limit={4}
+              />
+            </Box>
+
+            {topic && <Comments slug={topic.slug} />}
+          </Grid>
+          <Grid
+            size={{ md: 4 }}
+            sx={{ display: { xs: 'none', md: 'block' }, pt: 5 }}
+          >
+            <RelatedTopics
+              category={topic?.category}
+              loading={loading}
+              variant="sidebar"
+            />
           </Grid>
         </Grid>
-      </Box>
+      </Container>
     </PageHelmet>
   );
 };

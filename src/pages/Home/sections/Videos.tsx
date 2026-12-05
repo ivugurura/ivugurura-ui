@@ -4,18 +4,22 @@ import { PlayArrowRounded, YouTube as YouTubeIcon } from '@mui/icons-material';
 import {
   alpha,
   Box,
-  Button,
   ButtonBase,
-  Container,
   Grid,
   Skeleton,
   Stack,
   Typography,
 } from '@mui/material';
-import moment from 'moment';
 import { useTranslation } from 'react-i18next';
 
 import { useLang } from '../../../common/components/providers';
+import {
+  Section,
+  clamp,
+  formatDate,
+  onDark,
+  SECTION_IDS,
+} from '../../../common/components/sections';
 import { getYtbDefaultVideoId } from '../../../helpers/utils';
 import { actions, initials, type QueryHook } from '../../../redux/actions';
 
@@ -66,16 +70,6 @@ const toVideo = ({ id, snippet }: YoutubeItem): Video => ({
     snippet.thumbnails?.medium?.url ??
     thumbnailOf(id.videoId),
 });
-
-const clamp = (lines: number) =>
-  ({
-    display: '-webkit-box',
-    WebkitLineClamp: lines,
-    WebkitBoxOrient: 'vertical',
-    overflow: 'hidden',
-  }) as const;
-
-const muted = 'rgba(255, 255, 255, 0.65)';
 
 /** 16:9 player that shows the poster until clicked, then loads YouTube. */
 const FeaturedPlayer = ({
@@ -177,7 +171,7 @@ const PlaylistItem = ({
       textAlign: 'left',
       bgcolor: active ? 'rgba(255, 255, 255, 0.1)' : 'transparent',
       transition: 'background-color 0.2s ease',
-      '&:hover': { bgcolor: 'rgba(255, 255, 255, 0.06)' },
+      '&:hover': { bgcolor: onDark.hover },
     }}
   >
     <Box
@@ -188,7 +182,7 @@ const PlaylistItem = ({
         aspectRatio: '16 / 9',
         borderRadius: 1.5,
         overflow: 'hidden',
-        bgcolor: 'rgba(255, 255, 255, 0.08)',
+        bgcolor: onDark.surface,
         outline: active ? '2px solid' : 'none',
         outlineColor: 'primary.main',
       }}
@@ -228,15 +222,44 @@ const PlaylistItem = ({
         {video.title}
       </Typography>
       {video.publishedAt && (
-        <Typography variant="body2" sx={{ color: muted, mt: 0.5 }}>
-          {moment(video.publishedAt).format('DD MMM YYYY')}
+        <Typography variant="body2" sx={{ color: onDark.text, mt: 0.5 }}>
+          {formatDate(video.publishedAt)}
         </Typography>
       )}
     </Box>
   </ButtonBase>
 );
 
-export const HomeYoutube = () => {
+const LoadingState = () => (
+  <Grid container spacing={{ xs: 3, md: 4 }}>
+    <Grid size={{ xs: 12, md: 8 }}>
+      <Skeleton
+        variant="rounded"
+        sx={{
+          aspectRatio: '16 / 9',
+          height: 'auto',
+          bgcolor: onDark.surface,
+          borderRadius: 3,
+        }}
+      />
+    </Grid>
+    <Grid size={{ xs: 12, md: 4 }}>
+      <Stack spacing={1.5}>
+        {[0, 1, 2, 3].map((key) => (
+          <Skeleton
+            key={key}
+            variant="rounded"
+            height={76}
+            sx={{ bgcolor: onDark.surface }}
+          />
+        ))}
+      </Stack>
+    </Grid>
+  </Grid>
+);
+
+/** Latest YouTube sermons: a featured player with a playlist beside it. */
+export const Videos = () => {
   const { t } = useTranslation();
   const { lang } = useLang();
   const useListYoutubes = actions.useListYoutubesQuery as QueryHook<
@@ -272,167 +295,76 @@ export const HomeYoutube = () => {
   };
 
   return (
-    <Box
-      component="section"
-      sx={({ palette }) => ({
-        color: 'common.white',
-        background: `radial-gradient(120% 90% at 15% 0%, ${palette.navyLight} 0%, ${palette.navy} 60%)`,
-      })}
+    <Section
+      id={SECTION_IDS.videos}
+      tone="dark"
+      eyebrow={t('watchListen')}
+      title={t('watchLatest')}
+      action={{
+        label: 'YouTube',
+        href: channelUrl(lang),
+        icon: <YouTubeIcon />,
+        iconPosition: 'start',
+      }}
     >
-      <Container maxWidth="lg" sx={{ py: { xs: 5, md: 8 } }}>
-        <Stack
-          direction="row"
-          sx={{
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            gap: 2,
-            mb: { xs: 3, md: 4 },
-          }}
+      {isFetching ? (
+        <LoadingState />
+      ) : (
+        <Grid
+          container
+          spacing={{ xs: 3, md: 4 }}
+          sx={{ justifyContent: 'center' }}
         >
-          <Box>
-            <Typography
-              variant="body2"
-              component="p"
-              sx={{
-                color: 'primary.light',
-                fontWeight: 600,
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                mb: 1,
-              }}
-            >
-              {t('watchListen')}
-            </Typography>
-            <Typography
-              variant="h3"
-              component="h2"
-              sx={{
-                color: 'inherit',
-                fontSize: { xs: '1.5rem', md: '1.75rem' },
-                fontWeight: 600,
-              }}
-            >
-              {t('watchLatest')}
-            </Typography>
-          </Box>
-          <Button
-            href={channelUrl(lang)}
-            target="_blank"
-            rel="noreferrer"
-            variant="outlined"
-            startIcon={<YouTubeIcon />}
-            sx={{
-              flexShrink: 0,
-              display: { xs: 'none', sm: 'inline-flex' },
-              color: 'common.white',
-              borderColor: 'rgba(255, 255, 255, 0.5)',
-              '&:hover': {
-                borderColor: 'common.white',
-                bgcolor: 'rgba(255, 255, 255, 0.08)',
-              },
-            }}
-          >
-            YouTube
-          </Button>
-        </Stack>
-
-        {isFetching ? (
-          <Grid container spacing={{ xs: 3, md: 4 }}>
-            <Grid size={{ xs: 12, md: 8 }}>
-              <Skeleton
-                variant="rounded"
-                sx={{
-                  aspectRatio: '16 / 9',
-                  height: 'auto',
-                  bgcolor: 'rgba(255,255,255,0.08)',
-                  borderRadius: 3,
-                }}
-              />
-            </Grid>
+          <Grid size={{ xs: 12, md: hasPlaylist ? 8 : 10 }}>
+            <FeaturedPlayer
+              key={current.id}
+              video={current}
+              playing={playing}
+              onPlay={() => setPlaying(true)}
+            />
+            {hasPlaylist && (
+              <Box sx={{ mt: 2 }}>
+                <Typography
+                  variant="h6"
+                  component="h3"
+                  sx={{ color: 'inherit', fontWeight: 600, ...clamp(2) }}
+                >
+                  {current.title}
+                </Typography>
+                {current.publishedAt && (
+                  <Typography
+                    variant="body2"
+                    sx={{ color: onDark.text, mt: 0.5 }}
+                  >
+                    {formatDate(current.publishedAt)}
+                  </Typography>
+                )}
+              </Box>
+            )}
+          </Grid>
+          {hasPlaylist && (
             <Grid size={{ xs: 12, md: 4 }}>
-              <Stack spacing={1.5}>
-                {[0, 1, 2, 3].map((key) => (
-                  <Skeleton
-                    key={key}
-                    variant="rounded"
-                    height={76}
-                    sx={{ bgcolor: 'rgba(255,255,255,0.08)' }}
+              <Stack
+                spacing={0.5}
+                sx={{
+                  mx: -1,
+                  maxHeight: { md: 500 },
+                  overflowY: { md: 'auto' },
+                }}
+              >
+                {videos.map((video) => (
+                  <PlaylistItem
+                    key={video.id}
+                    video={video}
+                    active={video.id === current.id}
+                    onSelect={() => select(video.id)}
                   />
                 ))}
               </Stack>
             </Grid>
-          </Grid>
-        ) : (
-          <Grid
-            container
-            spacing={{ xs: 3, md: 4 }}
-            sx={{ justifyContent: 'center' }}
-          >
-            <Grid size={{ xs: 12, md: hasPlaylist ? 8 : 10 }}>
-              <FeaturedPlayer
-                key={current.id}
-                video={current}
-                playing={playing}
-                onPlay={() => setPlaying(true)}
-              />
-              {hasPlaylist && (
-                <Box sx={{ mt: 2 }}>
-                  <Typography
-                    variant="h6"
-                    component="h3"
-                    sx={{ color: 'inherit', fontWeight: 600, ...clamp(2) }}
-                  >
-                    {current.title}
-                  </Typography>
-                  {current.publishedAt && (
-                    <Typography variant="body2" sx={{ color: muted, mt: 0.5 }}>
-                      {moment(current.publishedAt).format('DD MMMM YYYY')}
-                    </Typography>
-                  )}
-                </Box>
-              )}
-            </Grid>
-            {hasPlaylist && (
-              <Grid size={{ xs: 12, md: 4 }}>
-                <Stack
-                  spacing={0.5}
-                  sx={{
-                    mx: -1,
-                    maxHeight: { md: 500 },
-                    overflowY: { md: 'auto' },
-                  }}
-                >
-                  {videos.map((video) => (
-                    <PlaylistItem
-                      key={video.id}
-                      video={video}
-                      active={video.id === current.id}
-                      onSelect={() => select(video.id)}
-                    />
-                  ))}
-                </Stack>
-              </Grid>
-            )}
-          </Grid>
-        )}
-
-        <Button
-          href={channelUrl(lang)}
-          target="_blank"
-          rel="noreferrer"
-          variant="outlined"
-          fullWidth
-          startIcon={<YouTubeIcon />}
-          sx={{
-            mt: 3,
-            display: { sm: 'none' },
-            color: 'common.white',
-            borderColor: 'rgba(255, 255, 255, 0.5)',
-          }}
-        >
-          YouTube
-        </Button>
-      </Container>
-    </Box>
+          )}
+        </Grid>
+      )}
+    </Section>
   );
 };

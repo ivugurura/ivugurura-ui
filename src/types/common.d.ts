@@ -36,6 +36,8 @@ declare namespace APP {
     name: string;
     slug: string;
     categories?: ICategory[];
+    /** Published topics in the category (categoryType=with-topics only). */
+    topicsCount?: number;
   }
   interface IHomeTopic {
     isEnabled: boolean;
@@ -50,9 +52,14 @@ declare namespace APP {
     content?: string;
     category?: ITopicCategory;
     entities?: IHomeTopic[];
+    /** View count (single topic endpoint). */
+    views?: number;
   }
   interface ITopicCategory extends ICategory {
-    relatedTopics: Pick<ITopic, 'id' | 'title' | 'slug'>[];
+    relatedTopics: Pick<
+      ITopic,
+      'id' | 'title' | 'slug' | 'coverImage' | 'updatedAt' | 'description'
+    >[];
   }
   interface ICommentReply {
     id: string;
